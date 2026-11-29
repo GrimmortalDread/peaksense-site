@@ -111,5 +111,70 @@
     "daily_before",
     "daily_views",
     "streams"
+  ],
+  "whats_new": [
+    {
+      "week": "Week of November 23, 2026",
+      "changes": [
+        "The editor's timeline was reworked: a zoom slider with Fit at its end, a ruler that moves the playhead, and part names that fit their part.",
+        "A video made from pasted copies of a part now ends where it should, with no frozen, silent picture after it.",
+        "Each warning while you're live (mic muted, mic quiet, mic too loud, the stream lagging and the rest) has its own switch, and you choose an overlay, a sound or both.",
+        "A post's description ends with \"Made with PeakSense · https://peaksense.net\", and the link can be clicked.",
+        "Clear all in Notifications clears the Needs you rows too.",
+        "The editor opens faster: a clip's captions are made once, and a montage's or recap's draft is ready in a moment.",
+        "Drag a video or a song onto PeakSense and the window says where it will land before you let go.",
+        "A song on the timeline is a clip like the video's parts: its wave shows, and it trims, splits and fades.",
+        "Music has its own bar on the timeline, bars snap to each other, and the song's beats show.",
+        "A second video can go on the same timeline, and a video file can be opened with PeakSense from Windows' Open with.",
+        "A stream makes up to 10 clips unless you choose more, and the welcome starts from your channel.",
+        "A recap's chapter brings in the earlier moment it talks about, so it makes sense on its own.",
+        "The Live page has two tabs, Go live and Schedule, and Publish's queue shows a week, a month or a list."
+      ]
+    },
+    {
+      "week": "Week of November 16, 2026",
+      "changes": [
+        "The Live page puts going live, the schedule, the check before a stream and the live controls in one place.",
+        "While you're live, PeakSense records your viewers, followers and chat minute by minute, and each stream gets a report afterwards.",
+        "A video file from your PC opens straight in the editor, with no stream to make first.",
+        "The editor's timeline has lanes, every change is in an undo history, and swear words can be bleeped or muted.",
+        "You can cut yourself out of the webcam, take a colour out of a picture or video, and add one of 12 motion templates.",
+        "Ask the editor for a change in your own words, and it says what it will do before it does it.",
+        "The local AI installs in one click, works on AMD and Intel cards as well as NVIDIA, and can search every stream's words by what they mean.",
+        "Captions can be made in more languages.",
+        "Editing one clip by hand is free, whatever the tool.",
+        "Buttons come in two heights, and tabs and clip cards look the same on every page."
+      ]
+    },
+    {
+      "week": "Week of November 9, 2026",
+      "changes": [
+        "The Editor tab starts anything: a video from your PC, a new video, a stream or a recap, with your saved edits under them.",
+        "The editor has a second video track for your own footage and pictures.",
+        "Split, freeze or reverse part of a video, or delete it and close the gap.",
+        "Blur or pixelate part of the picture, and have it follow what moves.",
+        "Keyframes for anything on the picture and for every level.",
+        "Titles that move in and out, templates you can save, colour correction and a transition at any cut.",
+        "Sound repair, level meters and an export queue.",
+        "Markers you name and colour, which become YouTube chapters.",
+        "Each platform can get its own post time, and the thumbnail maker checks its words can be read on a phone.",
+        "Montages cut on the music's beat.",
+        "An intro and outro maker with every part to pick, and your supporters in a recap's end credits.",
+        "Your banner, profile picture and logo go onto YouTube from Brand."
+      ]
+    },
+    {
+      "week": "Week of November 2, 2026",
+      "changes": [
+        "The editor has its own tab in the menu again.",
+        "Captions can show a few words at a time, with more fonts, your brand's among them.",
+        "Each friend's voice gets its own level in the Mix, and music dips under their talk as it does under yours.",
+        "Cut the pauses, cut filler words, or fit a clip to 60 seconds or 3 minutes in one click.",
+        "Lengthen a clip by 2 or 5 seconds at either end, with Undo on the message.",
+        "Warnings show over your game while you're live.",
+        "A boss fight is found from the boss's health bar, in any game.",
+        "Storage counts every place PeakSense keeps files."
+      ]
+    }
   ]
 }
