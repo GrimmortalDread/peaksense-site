@@ -1,0 +1,295 @@
+#!/usr/bin/env python3
+"""
+The site's check, run before a page goes up (PeakSense GAMEPLAN 12.17, W8).
+
+    python3 tools/check.py              # the whole site
+    python3 tools/check.py --no-browser # without the phone-width check (no Playwright)
+    python3 tools/check.py --words FILE # only the words, on any page or draft
+
+What it checks, on every page but the three legal ones (their words are the
+law's, and the platforms' reviews read them as they are):
+- no hidden platform is named (Instagram, Facebook, Threads until Meta's review
+  passes), and no offered one the site doesn't name yet (site-facts.json's
+  site_waits: Bluesky until one clip has gone out from a real account);
+- no "[" placeholder, no "viral", "instantly" or a count of users;
+- the words, as PeakSense's docs/site/README.md "How it is written" rules
+  them out where a script can find them (lifted from its
+  docs/audit/scripts/31/words.py): the ruled-out words and turns, an em dash,
+  a section heading that ends in a full stop, three sentences in a row of four
+  words or fewer, and Pro named in more than one section of a page (the menu
+  and the footer, which name the Free and Pro page, aren't counted);
+- the price and the trial's days are site-facts.json's, which PeakSense's
+  tools/site_facts.py writes from the app;
+- every picture, script, style and link on the site exists;
+- each page is whole with scripts off: a heading, the email box, nothing
+  hidden in its HTML;
+- nothing is wider than the screen at 390 px (Playwright, when it's there);
+- privacy.html, terms.html and data-deletion.html are still at their
+  addresses (the platforms' reviews point at them).
+
+It prints each find with where it is, and exits 1 when there is one.
+"""
+import argparse
+import json
+import os
+import re
+import sys
+from html.parser import HTMLParser
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LEGAL = ("privacy.html", "terms.html", "data-deletion.html")
+HIDDEN = ("Instagram", "Facebook", "Threads")
+PUFF = [(r"\bviral\b", "“viral”"), (r"\binstantly\b", "“instantly”"),
+        (r"\b\d[\d,.]*\s*(?:k|K|\+)?\s+(?:users|streamers|creators|downloads)\b", "a count of users")]
+
+# ---- the words (PeakSense docs/audit/scripts/31/words.py, Nov 23) ----
+WORDS = ["honest", "honestly", "simple", "simply", "just", "powerful", "seamless", "seamlessly",
+         "effortless", "effortlessly", "unlock", "elevate", "supercharge", "all-in-one",
+         "game-changing", "game-changer", "next-level", "real"]
+TURNS = [(r"\bnot just\b", "“not just”"), (r"\bmore than just\b", "“more than just”"),
+         (r"\bwhether or not\b", "“whether or not”"), (r", not [a-z]", "“X, not Y”"),
+         (r"\binstead of\b.*\binstead of\b", "“instead of”, twice")]
+INLINE = {"a", "span", "b", "strong", "em", "i", "small", "kbd", "code", "u", "sup", "sub", "abbr", "cite", "q", "mark", "time"}
+VOID = {"img", "br", "input", "meta", "link", "hr", "source", "wbr", "area", "base", "col", "embed", "track", "param"}
+SKIP_CLASSES = ("draftbar", "dnote")
+HEADINGS = ("h2", "h3", "h4")          # (the line at the top of a page, its h1, may be a whole sentence)
+PRO = re.compile(r"(?<!Premiere )\bPro\b")          # (Premiere Pro's own name is not PeakSense's Pro)
+ABOUT_PRO = ("free and pro", "compare", "next to other tools")          # (pages that are about Pro: it is named all through them)
+
+
+class Page(HTMLParser):
+    """The page's text as (tag, words, page, section, in_chrome) blocks, without scripts, styles or the
+    draft's notes; in_chrome is the site's menu and footer."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.blocks, self.stack, self.off = [], [], 0
+        self.page, self.section, self.chrome = 0, 0, 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style"):
+            self.off += 1
+        elif tag in INLINE:
+            if self.stack and self.stack[-1][1] and not self.stack[-1][1][-1][-1:].isspace():
+                self.stack[-1][1].append(" ")
+        elif tag not in VOID:
+            if tag == "main":
+                self.page += 1
+            if tag in ("section", "header", "footer"):
+                self.section += 1
+            if tag in ("header", "footer"):
+                self.chrome += 1
+            cls = (dict(attrs).get("class") or "").split()
+            skipped = any(c in cls for c in SKIP_CLASSES) or bool(self.stack and self.stack[-1][2])
+            self.stack.append([tag, [], skipped, self.page, self.section, self.chrome > 0])
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style"):
+            self.off -= 1
+        elif tag not in INLINE and tag not in VOID:
+            while self.stack:
+                t, parts, skipped, page, section, chrome = self.stack.pop()
+                text = " ".join("".join(parts).split())
+                if text and not skipped:
+                    self.blocks.append((t, text, page, section, chrome))
+                if t in ("header", "footer"):
+                    self.chrome -= 1
+                if t == tag:
+                    break
+
+    def handle_data(self, data):
+        if not self.off and self.stack and data:
+            self.stack[-1][1].append(data)
+
+
+def blocks_of(raw):
+    p = Page()
+    p.feed(raw)
+    return p.blocks
+
+
+def word_finds(raw):
+    out, pro = [], {}
+    blocks = blocks_of(raw)
+    title = next((text for tag, text, *_ in blocks if tag == "title"), "")
+    for tag, text, page, section, chrome in blocks:
+        low = text.lower()
+        if PRO.search(text) and tag != "title" and not chrome:
+            pro.setdefault(page, {}).setdefault(section, text)
+        for w in WORDS:
+            if re.search(r"(?<![\w-])" + re.escape(w) + r"(?![\w-])", low):
+                out.append(("the word “" + w + "”", text))
+        for pat, name in TURNS:
+            if re.search(pat, low):
+                out.append((name, text))
+        if "—" in text:
+            out.append(("an em dash", text))
+        if tag in HEADINGS and text.endswith("."):
+            out.append(("a heading that ends in a full stop", text))
+        short = 0
+        for s in re.split(r"(?<=[.!?])\s+", text):
+            short = short + 1 if 0 < len(s.split()) <= 4 else 0
+            if short == 3:
+                out.append(("three short sentences in a row", text))
+                break
+    for page, sections in pro.items():
+        if len(sections) > 1 and not any(a in title.lower() for a in ABOUT_PRO):
+            out.append(("Pro named in %d places on this page" % len(sections), " | ".join(t[:60] for t in sections.values())))
+    return list(dict.fromkeys(out))
+
+
+# ---- the rest ----
+def pages(root):
+    return sorted(f for f in os.listdir(root) if f.endswith(".html"))
+
+
+def text_of(raw):
+    return " ".join(t for _, t, *_ in blocks_of(raw))
+
+
+def facts_finds(raw, facts):
+    out = []
+    text = text_of(raw)
+    for m in re.finditer(r"\$(\d+(?:\.\d\d)?) once", text):
+        if "$" + m.group(1) != facts["price"]:
+            out.append(("a price that isn't the app's (" + facts["price"] + ")", m.group(0)))
+    for m in re.finditer(r"(?:free for|try it free for|trial of|free trial of) (\d+) days", text, re.I):
+        if int(m.group(1)) != facts["trial_days"]:
+            out.append((f"a trial that isn't the app's ({facts['trial_days']} days)", m.group(0)))
+    for m in re.finditer(r"(\d+)-day (?:free )?trial", text, re.I):
+        if int(m.group(1)) != facts["trial_days"]:
+            out.append((f"a trial that isn't the app's ({facts['trial_days']} days)", m.group(0)))
+    return out
+
+
+def name_finds(raw, waiting):
+    out = []
+    text = text_of(raw) + " " + " ".join(re.findall(r'<meta [^>]*content="([^"]*)"', raw)) + " " + " ".join(re.findall(r'alt="([^"]*)"', raw))
+    for name in HIDDEN:
+        if re.search(r"\b" + name + r"\b", text):
+            out.append(("a hidden platform", name))
+    for name, why in waiting.items():
+        if re.search(r"\b" + name + r"\b", text):
+            out.append(("a platform the site doesn't name yet (" + why + ")", name))
+    for m in re.finditer(r"\[[^\]]{0,40}\]", text):
+        out.append(("a placeholder", m.group(0)))
+    for pat, what in PUFF:
+        m = re.search(pat, text, re.I)
+        if m:
+            out.append((what, m.group(0)))
+    return out
+
+
+def link_finds(raw, root):
+    out = []
+    for attr, ref in re.findall(r'\b(href|src)="([^"]+)"', raw):
+        if re.match(r"^(https?:|mailto:|tel:|#|data:)", ref):
+            continue
+        path = ref.split("#")[0].split("?")[0]
+        if not path or path in ("./", "/"):
+            path = "index.html"
+        path = path.lstrip("/")
+        if path.startswith("./"):
+            path = path[2:]
+        if not os.path.exists(os.path.join(root, path)):
+            out.append(("a missing file", ref))
+    return out
+
+
+def whole_finds(raw):
+    out = []
+    if "http-equiv=\"refresh\"" in raw:          # (a moved page: it sends people on)
+        return out
+    main = raw[raw.find("<main"):raw.find("</main>")]
+    if "<main" not in raw:
+        out.append(("no main part", ""))
+    if "<h1" not in main:
+        out.append(("no heading at the top", ""))
+    if 'id="notify"' not in main:
+        out.append(("no email box at the end", ""))
+    for m in re.finditer(r"<[a-z]+[^>]*(\shidden\b|display:\s*none|data-off)[^>]*>", main):
+        out.append(("something hidden with scripts off", m.group(0)[:80]))
+    return out
+
+
+def browser_finds(root, names):
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        print("  (no Playwright: the phone-width check is skipped)")
+        return []
+    import functools
+    import http.server
+    import threading
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    handler = functools.partial(Quiet, directory=root)
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    out = []
+    kw = {"executable_path": "/opt/pw-browsers/chromium"} if os.path.exists("/opt/pw-browsers/chromium") else {}
+    try:
+        with sync_playwright() as p:
+            b = p.chromium.launch(**kw)
+            for name in names:
+                pg = b.new_page(viewport={"width": 390, "height": 844})
+                pg.route("**/*", lambda r: r.continue_() if r.request.url.startswith("http://127.0.0.1") else r.abort())
+                pg.goto(f"http://127.0.0.1:{srv.server_port}/{name}")
+                pg.wait_for_timeout(300)
+                wide = pg.evaluate("document.documentElement.scrollWidth - innerWidth")
+                if wide > 0:
+                    out.append((name, "wider than the screen at 390 px", f"{wide} px"))
+                pg.close()
+            b.close()
+    finally:
+        srv.shutdown()
+    return out
+
+
+def check(root, browser=True):
+    found = []
+    facts = json.load(open(os.path.join(root, "site-facts.json"), encoding="utf-8"))
+    for legal in LEGAL:
+        if not os.path.exists(os.path.join(root, legal)):
+            found.append((legal, "a legal page has moved", "the platforms' reviews point at it"))
+    names = [n for n in pages(root) if n not in LEGAL]
+    for name in names:
+        raw = open(os.path.join(root, name), encoding="utf-8").read()
+        for what, where in (name_finds(raw, facts.get("site_waits", {})) + word_finds(raw) + facts_finds(raw, facts)
+                            + link_finds(raw, root) + whole_finds(raw)):
+            found.append((name, what, where))
+    for legal in LEGAL:
+        p = os.path.join(root, legal)
+        if os.path.exists(p):
+            for what, where in link_finds(open(p, encoding="utf-8").read(), root):
+                found.append((legal, what, where))
+    if browser:
+        found += browser_finds(root, names + [n for n in LEGAL if os.path.exists(os.path.join(root, n))])
+    return found
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Check peaksense.net before a page goes up.")
+    ap.add_argument("--root", default=ROOT, help="the site's folder")
+    ap.add_argument("--no-browser", action="store_true", help="skip the phone-width check")
+    ap.add_argument("--words", nargs="+", metavar="FILE", help="only the words, on these pages or drafts")
+    a = ap.parse_args(argv)
+    if a.words:
+        bad = 0
+        for f in a.words:
+            finds = word_finds(open(f, encoding="utf-8").read())
+            bad += len(finds)
+            print(f + ": " + (f"{len(finds)} to rewrite" if finds else "reads clean"))
+            for what, text in finds:
+                print("  " + what + ": " + (text if len(text) <= 140 else text[:137] + "…"))
+        return 1 if bad else 0
+    found = check(a.root, not a.no_browser)
+    for name, what, where in found:
+        print(f"  {name}: {what}" + (f": {where[:140]}" if where else ""))
+    print(f"{len(found)} to fix" if found else "the site checks clean")
+    return 1 if found else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
