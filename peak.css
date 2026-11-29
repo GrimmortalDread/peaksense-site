@@ -134,3 +134,11 @@ ol.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; max-width: v
 .qa p { color: var(--muted); }
 .tablewrap.wide { max-width: none; }
 .tablewrap.wide table { min-width: 800px; }
+
+/* videos made with PeakSense, under Who makes it: a still that opens the video where it's posted */
+/* (side by side at one height, whatever their shape: a Short is tall, a recap wide; each caption as wide as its picture) */
+.made { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px; }
+.made figure { margin: 0; width: min-content; max-width: 100%; }
+.made img { display: block; height: 300px; width: auto; max-width: none; border: 1px solid var(--border); border-radius: 10px; background: var(--inset); }
+@media (max-width: 600px) { .made figure { width: 100%; } .made figure.tall { max-width: 240px; } .made img { height: auto; width: 100%; } }
+.made figcaption { margin-top: 8px; color: var(--muted); font-size: 0.88rem; }
