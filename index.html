@@ -2,23 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>PeakSense: you stream, it does the rest</title>
-<meta name="description" content="PeakSense builds your stream's look, marks moments while you're live, and turns every stream into captioned Shorts, montages, a chaptered recap and a posting schedule. On your own Windows PC. Free, with a one-time $69 Pro.">
+<meta name="description" content="PeakSense is a free app for Windows. It makes your overlays, checks your setup before you go live, marks the good moments while you play and cuts them into clips when you're done.">
 <link rel="canonical" href="https://peaksense.net/">
 <meta name="theme-color" content="#0f0d13">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://peaksense.net/">
 <meta property="og:site_name" content="PeakSense">
-<meta property="og:title" content="PeakSense: everything around your stream, on your own PC">
-<meta property="og:description" content="PeakSense builds your stream's look, marks moments while you're live, and turns every stream into captioned Shorts, montages, a chaptered recap and a posting schedule. On your own Windows PC. Free, with a one-time $69 Pro.">
+<meta property="og:title" content="PeakSense: you stream, it does the rest">
+<meta property="og:description" content="PeakSense is a free app for Windows. It makes your overlays, checks your setup before you go live, marks the good moments while you play and cuts them into clips when you're done.">
 <meta property="og:image" content="https://peaksense.net/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The PeakSense logo on black">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PeakSense: everything around your stream, on your own PC">
-<meta name="twitter:description" content="PeakSense builds your stream's look, marks moments while you're live, and turns every stream into captioned Shorts, montages, a chaptered recap and a posting schedule. On your own Windows PC. Free, with a one-time $69 Pro.">
+<meta name="twitter:title" content="PeakSense: you stream, it does the rest">
+<meta name="twitter:description" content="PeakSense is a free app for Windows. It makes your overlays, checks your setup before you go live, marks the good moments while you play and cuts them into clips when you're done.">
 <meta name="twitter:image" content="https://peaksense.net/og.png">
 <link rel="icon" href="favicon.ico?v=3" sizes="any">
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
@@ -26,269 +26,193 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/Archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Figtree-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="peak.css">
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "PeakSense",
-  "applicationCategory": "MultimediaApplication",
-  "operatingSystem": "Windows 10, Windows 11",
-  "url": "https://peaksense.net/",
-  "description": "Everything around a Twitch, YouTube or Kick stream on your own PC: your brand and overlays, moments marked live, and clips, montages, recaps and posting after.",
-  "offers": [
-    {"@type": "Offer", "name": "PeakSense Free", "price": "0", "priceCurrency": "USD"},
-    {"@type": "Offer", "name": "PeakSense Pro (one-time)", "price": "69", "priceCurrency": "USD"}
-  ]
-}
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PeakSense", "applicationCategory": "MultimediaApplication",
+ "operatingSystem": "Windows 10, Windows 11", "url": "https://peaksense.net/",
+ "description": "A free app for Windows that makes your overlays, checks your setup before you go live, marks the good moments while you play and cuts them into clips when you're done.",
+ "offers": [{"@type": "Offer", "name": "PeakSense", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "PeakSense Pro", "price": "69", "priceCurrency": "USD"}]}
 </script>
-<script src="https://getlaunchlist.com/js/widget.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="nav" id="top">
-  <div class="wrap">
-    <a class="brand" href="./" aria-label="PeakSense home"><img src="brand/peaksense-logo-dark.svg" alt="PeakSense" width="152" height="26"></a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
-    <nav class="nav-links" id="navLinks" aria-label="Main">
-      <a href="./" aria-current="page">Home</a>
-      <a href="features.html">Features</a>
-      <a href="pro.html">Pro</a>
-      <a href="compare.html">Compare</a>
-      <a href="faq.html">FAQ</a>
-      <a href="mailto:support@peaksense.net">Contact</a>
-      <a class="btn btn-primary" href="./#notify">Get notified</a>
-    </nav>
-  </div>
-</header>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="./" aria-label="PeakSense home">
+    <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><path d="M19 10 H9 V54 H19" fill="none" stroke="#efebf6" stroke-width="6.5"/><path d="M45 10 H55 V54 H45" fill="none" stroke="#efebf6" stroke-width="6.5"/><path d="M16 48 L26 31 L30.5 37 L37 17 L48 48 Z" fill="#3be37a" stroke="#3be37a" stroke-width="2" stroke-linejoin="round"/></svg>
+    <span>PEAK<b>SENSE</b></span>
+  </a>
+  <nav class="navlinks" aria-label="Site">
+    <a href="./#parts">What's in it</a>
+    <a href="editor.html">Editor</a>
+    <a href="./#free">What's free</a>
+    <a href="compare.html">Compare</a>
+    <a class="btn go" href="#notify">Get notified</a>
+  </nav>
+</div></header>
+
 <main id="main">
-<section class="cine" aria-labelledby="heroTitle">
-  <div class="cine-backdrop" aria-hidden="true"></div>
-  <span class="cine-bars top" aria-hidden="true"></span><span class="cine-bars bottom" aria-hidden="true"></span>
-  <div class="wrap">
-    <div class="cine-copy">
-      <h1 id="heroTitle">You stream. <span class="dim">PeakSense does the rest.</span></h1>
-      <p class="lede">Overlays before. Moments marked during. Clips, montages, recaps and posts after. All on your own PC.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#notify">Get notified at launch</a>
-        <a class="btn" href="features.html">See everything it does</a>
+  <section class="top"><div class="wrap">
+    <div class="words">
+      <h1>You stream. <em>PeakSense does the rest.</em></h1>
+      <p>PeakSense is a free app for Windows. It makes your overlays, checks your setup before you go live, marks the good moments while you play and cuts them into clips when you're done. After that you can edit them, post them and see which ones got watched.</p>
+      <div class="row">
+        <a class="btn go" href="#notify">Get notified</a>
+        <a href="#parts">What's in it</a>
       </div>
-      <p class="fine">Windows 10 and 11 &middot; Works with OBS &middot; Twitch, YouTube and Kick &middot; Free, with a one-time $69 Pro</p>
+      <p class="small">Nearly all of it is free, with no watermark and no limit on clips, and it doesn't expire.</p>
+      <p class="muted small">Runs on your own PC. Windows 10 and 11. Works with OBS.</p>
     </div>
-    <!-- The scene: a stream's activity drawn left to right; each peak becomes a Short.
-         (HERO VIDEO: if you record a short screen capture of the app, put it here as
-         <video class="cine-video" src="hero.mp4" autoplay muted loop playsinline></video>.) -->
-    <div class="scene" role="img" aria-label="A stream's activity line draws across the screen. Its three peaks light up green and a captioned Short rises out of each one.">
-      <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path class="area" d="M0,65.6 L5,65.9 L10,71.1 L15,67.1 L20,70.9 L25,69.2 L30,66.0 L35,68.7 L40,63.9 L45,66.1 L50,62.4 L55,62.0 L60,64.5 L65,68.1 L70,63.2 L75,65.1 L80,69.7 L85,73.9 L90,72.6 L95,72.7 L100,78.7 L105,72.2 L110,79.2 L115,74.6 L120,72.7 L125,71.3 L130,71.0 L135,72.9 L140,65.4 L145,66.0 L150,63.8 L155,59.3 L160,58.6 L165,53.0 L170,51.8 L175,52.3 L180,55.9 L185,54.2 L190,53.9 L195,57.0 L200,56.9 L205,56.6 L210,61.3 L215,61.0 L220,57.4 L225,59.6 L230,58.4 L235,59.9 L240,56.9 L245,50.4 L250,49.9 L255,35.4 L260,25.3 L265,14.8 L270,10.0 L275,14.4 L280,23.6 L285,37.4 L290,47.1 L295,51.4 L300,57.5 L305,55.9 L310,61.6 L315,63.2 L320,65.2 L325,65.9 L330,70.2 L335,71.7 L340,68.1 L345,69.4 L350,64.0 L355,68.3 L360,66.9 L365,68.9 L370,66.8 L375,62.1 L380,63.0 L385,65.7 L390,61.4 L395,66.2 L400,65.5 L405,66.9 L410,68.3 L415,75.8 L420,72.3 L425,74.4 L430,76.3 L435,80.3 L440,73.6 L445,75.5 L450,74.8 L455,75.4 L460,72.6 L465,70.5 L470,63.3 L475,62.1 L480,59.6 L485,62.1 L490,61.4 L495,54.3 L500,54.3 L505,54.9 L510,55.5 L515,58.3 L520,60.0 L525,58.2 L530,56.7 L535,60.4 L540,59.9 L545,60.9 L550,63.1 L555,59.6 L560,56.5 L565,55.4 L570,53.9 L575,46.9 L580,51.7 L585,48.5 L590,45.8 L595,39.6 L600,30.3 L605,23.2 L610,20.0 L615,23.8 L620,31.8 L625,41.8 L630,50.9 L635,55.9 L640,60.5 L645,60.2 L650,61.0 L655,62.9 L660,62.8 L665,64.7 L670,61.5 L675,67.5 L680,64.6 L685,60.1 L690,60.3 L695,60.8 L700,61.1 L705,59.7 L710,66.5 L715,69.1 L720,66.7 L725,68.9 L730,67.8 L735,70.0 L740,73.7 L745,74.6 L750,80.1 L755,75.2 L760,73.9 L765,80.6 L770,75.9 L775,71.1 L780,72.1 L785,65.7 L790,67.4 L795,68.7 L800,65.8 L805,62.9 L810,58.2 L815,58.4 L820,56.5 L825,61.5 L830,60.1 L835,62.4 L840,58.3 L845,54.3 L850,49.6 L855,36.3 L860,21.9 L865,16.0 L870,21.7 L875,34.2 L880,43.0 L885,50.7 L890,50.8 L895,47.2 L900,45.6 L905,46.0 L910,44.7 L915,47.6 L920,49.7 L925,46.3 L930,51.4 L935,53.4 L940,55.2 L945,52.6 L950,53.7 L955,56.0 L960,57.6 L965,59.3 L970,63.8 L975,66.7 L980,66.4 L985,63.3 L990,64.2 L995,64.6 L1000,58.1 L1000,100 L0,100 Z"/><path class="line" pathLength="1" d="M0,65.6 L5,65.9 L10,71.1 L15,67.1 L20,70.9 L25,69.2 L30,66.0 L35,68.7 L40,63.9 L45,66.1 L50,62.4 L55,62.0 L60,64.5 L65,68.1 L70,63.2 L75,65.1 L80,69.7 L85,73.9 L90,72.6 L95,72.7 L100,78.7 L105,72.2 L110,79.2 L115,74.6 L120,72.7 L125,71.3 L130,71.0 L135,72.9 L140,65.4 L145,66.0 L150,63.8 L155,59.3 L160,58.6 L165,53.0 L170,51.8 L175,52.3 L180,55.9 L185,54.2 L190,53.9 L195,57.0 L200,56.9 L205,56.6 L210,61.3 L215,61.0 L220,57.4 L225,59.6 L230,58.4 L235,59.9 L240,56.9 L245,50.4 L250,49.9 L255,35.4 L260,25.3 L265,14.8 L270,10.0 L275,14.4 L280,23.6 L285,37.4 L290,47.1 L295,51.4 L300,57.5 L305,55.9 L310,61.6 L315,63.2 L320,65.2 L325,65.9 L330,70.2 L335,71.7 L340,68.1 L345,69.4 L350,64.0 L355,68.3 L360,66.9 L365,68.9 L370,66.8 L375,62.1 L380,63.0 L385,65.7 L390,61.4 L395,66.2 L400,65.5 L405,66.9 L410,68.3 L415,75.8 L420,72.3 L425,74.4 L430,76.3 L435,80.3 L440,73.6 L445,75.5 L450,74.8 L455,75.4 L460,72.6 L465,70.5 L470,63.3 L475,62.1 L480,59.6 L485,62.1 L490,61.4 L495,54.3 L500,54.3 L505,54.9 L510,55.5 L515,58.3 L520,60.0 L525,58.2 L530,56.7 L535,60.4 L540,59.9 L545,60.9 L550,63.1 L555,59.6 L560,56.5 L565,55.4 L570,53.9 L575,46.9 L580,51.7 L585,48.5 L590,45.8 L595,39.6 L600,30.3 L605,23.2 L610,20.0 L615,23.8 L620,31.8 L625,41.8 L630,50.9 L635,55.9 L640,60.5 L645,60.2 L650,61.0 L655,62.9 L660,62.8 L665,64.7 L670,61.5 L675,67.5 L680,64.6 L685,60.1 L690,60.3 L695,60.8 L700,61.1 L705,59.7 L710,66.5 L715,69.1 L720,66.7 L725,68.9 L730,67.8 L735,70.0 L740,73.7 L745,74.6 L750,80.1 L755,75.2 L760,73.9 L765,80.6 L770,75.9 L775,71.1 L780,72.1 L785,65.7 L790,67.4 L795,68.7 L800,65.8 L805,62.9 L810,58.2 L815,58.4 L820,56.5 L825,61.5 L830,60.1 L835,62.4 L840,58.3 L845,54.3 L850,49.6 L855,36.3 L860,21.9 L865,16.0 L870,21.7 L875,34.2 L880,43.0 L885,50.7 L890,50.8 L895,47.2 L900,45.6 L905,46.0 L910,44.7 L915,47.6 L920,49.7 L925,46.3 L930,51.4 L935,53.4 L940,55.2 L945,52.6 L950,53.7 L955,56.0 L960,57.6 L965,59.3 L970,63.8 L975,66.7 L980,66.4 L985,63.3 L990,64.2 L995,64.6 L1000,58.1"/></svg>
-<span class="peak" style="left:27.0%;--pk:0.90;animation-delay:1.96s"></span>
-<div class="short" style="left:27.0%;animation-delay:2.31s"><div class="cam"></div><div class="game"></div><span class="tm">1:12:40</span><p class="cap">NO WAY HE <b>HIT</b> THAT</p></div>
-<span class="peak" style="left:61.0%;--pk:0.80;animation-delay:3.05s"></span>
-<div class="short" style="left:61.0%;animation-delay:3.40s"><div class="cam"></div><div class="game"></div><span class="tm">2:47:05</span><p class="cap">CHAT LOST <b>IT</b></p></div>
-<span class="peak" style="left:86.5%;--pk:0.84;animation-delay:3.87s"></span>
-<div class="short" style="left:86.5%;animation-delay:4.22s"><div class="cam"></div><div class="game"></div><span class="tm">3:58:31</span><p class="cap">I'M NEVER <b>SAYING</b> THAT AGAIN</p></div>
-    </div>
-    <ul class="facts">
-      <li>Runs on your PC. Your streams stay there; only the clips you post go out.</li>
-      <li>No credits. Make as much as you stream.</li>
-      <li>No watermark on the free version.</li>
-    </ul>
-  </div>
-</section>
-
-<section aria-labelledby="arcTitle">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <h2 id="arcTitle">Before, during and after the stream</h2>
-      <p>Most tools start once the VOD exists. PeakSense starts sooner and finishes later.</p>
-    </div>
-    <div class="three">
-      <article class="reveal">
-        <h3>Before you go live</h3>
-        <p>Your logo, overlays and emotes, straight into OBS. A live card goes to Discord when you start.</p>
-        <a href="features.html#brand">Your brand</a>
-      </article>
-      <article class="reveal">
-        <h3>While you're live</h3>
-        <p>It records through OBS and marks moments as they happen, or mark one yourself from a hotkey, chat or your phone.</p>
-        <a href="features.html#detection">Finding the moments</a>
-      </article>
-      <article class="reveal">
-        <h3>After you end it</h3>
-        <p>Captioned clips, montages and a chaptered recap, posted when your viewers are around.</p>
-        <a href="features.html#posting">Posting and growing</a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section aria-labelledby="appTitle">
-  <div class="wrap stage">
-    <div class="section-head reveal">
-      <h2 id="appTitle">One app for all of it</h2>
-      <p>No exporting between tools, no monthly bill.</p>
-    </div>
-    <figure>
-      <div class="stage-shot"><img src="app-home.webp" width="1600" height="784" loading="lazy" alt="The PeakSense app on its Home page: new clips to review, your last stream, the posting queue and this week's views."></div>
+    <figure class="shot">
+      <img src="app/home.webp" width="1440" height="900" alt="PeakSense's Home page: the last stream, the clips made from it and what needs you">
+      <figcaption>Home, the page the app opens on.</figcaption>
     </figure>
-  </div>
-</section>
+  </div></section>
 
-<section aria-labelledby="bigTitle">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <h2 id="bigTitle">What one stream turns into</h2>
-      <p>A four-hour stream is a week of posts. PeakSense does the cutting.</p>
+  <section id="parts"><div class="wrap">
+    <div class="sec">
+      <div class="label">
+        <h2>What's in it</h2>
+        <p class="small">Everything in these tabs is free.</p>
+      </div>
+      <div class="body">
+        <p>Running a channel usually means an overlay service, a clip website, an editor, a thumbnail tool and a scheduler. That's five logins, and most of them bill monthly. PeakSense does those jobs in one program. These are the pages in its menu, and you can use any one of them without the others.</p>
+      </div>
     </div>
-      <div class="scene-row">
-        <div class="copy reveal">
-          <h3>Review over coffee</h3>
-          <p>New clips play one after another. One key keeps, queues or bins each one.</p>
-          <a class="more" href="features.html#editing">More on the editor</a>
-        </div>
-        <figure class="shot reveal" data-shot="shots/review.webp"><img data-shot-img src="shots/review.webp" alt="Review mode: a Fortnite clip playing beside Keep, Queue, Post, Edit, Star, Bin, Back and Skip, each with its key." loading="lazy"></figure>
+    <div class="tour" id="tour">
+      <div class="parts">
+        <article class="part" data-name="Live">
+          <h3>Live</h3>
+          <figure class="shot"><img src="app/live.webp" width="1440" height="900" alt="The Live page: the check before you go live and the stream's details"><figcaption>Live, before a stream.</figcaption></figure>
+          <div class="words">
+            <p>Before you go live, PeakSense checks that OBS is connected, that your mic is picking you up and that there's room on the drive to record. While you're live it marks moments as they happen, and you can mark one yourself with a hotkey, from chat or from your phone. If your mic goes quiet or OBS starts dropping frames, it tells you while you can still do something about it. When you start, it posts a live card to your Discord.</p>
+            <p>It's useful on its own, even if you never make a clip.</p>
+          </div>
+        </article>
+        <article class="part" data-name="Streams">
+          <h3>Streams</h3>
+          <figure class="shot"><img src="app/make.webp" width="1440" height="900" alt="The Streams page: each stream with what was made from it"><figcaption>Streams, with what was made from each one.</figcaption></figure>
+          <div class="words">
+            <p>This is the list of your streams. They come from your OBS recordings, or from your own Twitch and Kick channels. Press Make on one and PeakSense cuts clips from it, a montage of its best moments, or both. There's no limit on how many.</p>
+            <p>It finds the moments from what you said, how loud it got, what chat was doing and what happened in the game. It only knows Fortnite well so far. Other games still get clips from everything else on that list.</p>
+          </div>
+        </article>
+        <article class="part" data-name="Library">
+          <h3>Library</h3>
+          <figure class="shot"><img src="app/library.webp" width="1440" height="900" alt="The Library: a montage and the clips from one stream"><figcaption>The Library.</figcaption></figure>
+          <div class="words">
+            <p>Everything PeakSense has made ends up here: clips, montages, recaps and anything you've exported. Each card shows why the clip was picked and whether it's new, edited, queued or posted.</p>
+            <p>Review plays the new ones one after another, and you queue, skip, star or bin each with a key.</p>
+          </div>
+        </article>
+        <article class="part" data-name="Editor">
+          <h3>Editor</h3>
+          <figure class="shot"><img src="app/editor-home.webp" width="1440" height="900" alt="The Editor page: start from a video on this PC, a new video, a stream or a recap, with your edits below"><figcaption>The Editor page, where you pick what to open.</figcaption></figure>
+          <div class="words">
+            <p>An editor with a timeline. It opens anything in the Library, a whole stream, or any video file on your PC. You can restyle the captions, switch layouts, add text and stickers, zoom in on a moment, mix the sound, and cut by deleting words from the transcript. Changes show on the preview as you make them, and they save as you go.</p>
+            <p>It's free, and nothing it exports has a watermark. The <a href="editor.html">editor's own page</a> lists every tool.</p>
+          </div>
+        </article>
+        <article class="part" data-name="Publish">
+          <h3>Publish</h3>
+          <figure class="shot"><img src="app/publish.webp" width="1440" height="900" alt="The Publish page: the week with its queued posts"><figcaption>Publish, with a week of posts queued.</figcaption></figure>
+          <div class="words">
+            <p>A board with the week on it. Drag a clip onto a day and it's in the queue. Posting goes to YouTube and TikTok.</p>
+            <p>When a queued post is due, PeakSense reminds you and you press Post now. A post that can't go out says why beforehand, with its fix.</p>
+          </div>
+        </article>
+        <article class="part" data-name="Insights">
+          <h3>Insights</h3>
+          <figure class="shot"><img src="app/insights.webp" width="1440" height="900" alt="The Insights page: how your videos are doing and what to do next"><figcaption>Insights.</figcaption></figure>
+          <div class="words">
+            <p>How your channel is doing over the last 7, 28 or 90 days, set against the period before: views, followers, posts and what a typical Short gets. Under that are the numbers for each stream and for every post, read from your own accounts.</p>
+            <p>It also shows how far you are from Twitch Affiliate, Twitch Partner and the YouTube Partner Programme.</p>
+          </div>
+        </article>
+        <article class="part" data-name="Brand">
+          <h3>Brand</h3>
+          <figure class="shot"><img src="app/brand.webp" width="1440" height="900" alt="The Brand page: your colours and what is made from them"><figcaption>Brand.</figcaption></figure>
+          <div class="words">
+            <p>You choose a logo, colours and fonts, and PeakSense makes the rest from them: starting-soon and be-right-back screens, alerts, panels, emotes, banners for each platform, an intro and an outro. The stream pack is 23 pieces and goes straight into OBS. If you change a colour later, it marks the pieces that are out of date and remakes them.</p>
+            <p>All of it is free.</p>
+          </div>
+        </article>
       </div>
-      <div class="scene-row flip">
-        <div class="copy reveal">
-          <h3>It watches the stream with you</h3>
-          <p>Chat spikes, big reactions, kills and wins get marked live. When you stop, it's already sorted.</p>
-          <a class="more" href="features.html#detection">More on finding moments</a>
-        </div>
-        <figure class="shot reveal" data-shot="shots/obs-live.webp"><img data-shot-img src="shots/obs-live.webp" alt="Connecting PeakSense to OBS: one switch, and it connects by itself whenever OBS is open." loading="lazy"></figure>
-      </div>
-      <div class="scene-row">
-        <div class="copy reveal">
-          <h3>Layouts that find your webcam</h3>
-          <p>Facecam on top, gameplay below. Your webcam is found for you.</p>
-          <a class="more" href="features.html#editing">More on the editor</a>
-        </div>
-        <figure class="shot reveal" data-shot="shots/editor-look.webp"><img data-shot-img src="shots/editor-look.webp" alt="The editor: a clip with the facecam on top, gameplay below and captions on." loading="lazy"></figure>
-      </div>
-      <div class="scene-row flip">
-        <div class="copy reveal">
-          <h3>A brand kit, then everything made from it</h3>
-          <p>Pick a logo, colours and fonts once; overlays, intros and thumbnails all match.</p>
-          <a class="more" href="features.html#brand">More on your brand</a>
-        </div>
-        <figure class="shot reveal" data-shot="shots/brand.webp"><img data-shot-img src="shots/brand.webp" alt="The Brand page: your logo family, colours and fonts with a live preview." loading="lazy"></figure>
-      </div>
-    <p class="more-all reveal"><a class="btn" href="features.html">Everything else it does</a></p>
-  </div>
-</section>
+    </div>
+  </div></section>
 
-<section aria-labelledby="tlTitle">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <h2 id="tlTitle">How it picks the moments</h2>
-      <p>The quiet stretches stay out. The spikes, where chat, your voice or the game went off, become clips.</p>
+  <section><div class="wrap sec">
+    <h2>The editor</h2>
+    <div class="body">
+      <p>Editing is the part people usually pay a separate program for. In PeakSense it's built in and free, with no watermark on what you export. Premiere does more, and the <a href="editor.html">editor's page</a> says where. For stream videos this one has a timeline, captions, layouts, text and stickers, colour, speed changes, and a sound mix with separate levels for your voice, the game and the music.</p>
+      <p>It also opens video files from your PC that have nothing to do with a stream.</p>
+      <figure class="shot">
+        <img src="app/editor.webp" width="1440" height="900" alt="The editor open on a clip, with its tools, the preview and the timeline">
+        <figcaption>A clip open in the editor.</figcaption>
+      </figure>
     </div>
-    <!-- TIMELINE: an example. Replace the title, length, count and the three
-         clips with the numbers from one of your own streams. -->
-    <figure class="timeline reveal" style="margin:0">
-      <figcaption class="tl-head"><span><b>Example stream</b> &middot; 4:12:08</span><span>23 moments found</span></figcaption>
-      <svg class="tl-plot" viewBox="0 0 1000 120" preserveAspectRatio="none" role="img" aria-label="An example stream timeline: activity stays low with three sharp peaks, at 1:12:40, 2:47:05 and 3:58:31."><path d="M0.0,87.1 L4.6,85.9 L9.1,76.6 L13.7,81.1 L18.3,73.1 L22.8,73.8 L27.4,76.9 L32.0,71.3 L36.5,77.8 L41.1,74.0 L45.7,80.1 L50.2,81.6 L54.8,79.2 L59.4,75.7 L63.9,85.7 L68.5,85.2 L73.1,80.3 L77.6,76.0 L82.2,79.8 L86.8,80.9 L91.3,72.3 L95.9,82.4 L100.5,71.0 L105.0,77.0 L109.6,78.2 L114.2,78.1 L118.7,75.3 L123.3,68.2 L127.9,74.6 L132.4,67.5 L137.0,64.8 L141.6,67.6 L146.1,67.6 L150.7,78.7 L155.3,85.7 L159.8,91.0 L164.4,91.0 L168.9,98.0 L173.5,101.1 L178.1,97.8 L182.6,98.4 L187.2,98.6 L191.8,90.4 L196.3,89.5 L200.9,93.3 L205.5,87.5 L210.0,87.0 L214.6,82.0 L219.2,83.8 L223.7,89.7 L228.3,82.0 L232.9,93.8 L237.4,91.3 L242.0,88.2 L246.6,96.6 L251.1,92.8 L255.7,98.2 L260.3,89.4 L264.8,86.0 L269.4,83.3 L274.0,67.9 L278.5,54.1 L283.1,24.5 L287.7,10.8 L292.2,15.8 L296.8,35.7 L301.4,48.6 L305.9,57.2 L310.5,66.8 L315.1,65.9 L319.6,74.6 L324.2,68.0 L328.8,69.9 L333.3,66.2 L337.9,67.5 L342.5,72.0 L347.0,67.5 L351.6,61.2 L356.2,68.1 L360.7,64.1 L365.3,71.3 L369.9,76.4 L374.4,81.1 L379.0,74.9 L383.6,84.2 L388.1,83.1 L392.7,81.5 L397.3,75.8 L401.8,86.4 L406.4,83.1 L411.0,83.8 L415.5,82.0 L420.1,85.5 L424.7,87.9 L429.2,98.0 L433.8,98.9 L438.4,101.8 L442.9,96.8 L447.5,96.7 L452.1,106.8 L456.6,105.8 L461.2,103.6 L465.8,101.6 L470.3,95.9 L474.9,91.8 L479.5,93.1 L484.0,93.6 L488.6,85.8 L493.2,83.7 L497.7,78.4 L502.3,69.9 L506.8,68.8 L511.4,66.3 L516.0,61.2 L520.5,58.9 L525.1,68.1 L529.7,61.7 L534.2,68.7 L538.8,72.6 L543.4,77.1 L547.9,83.7 L552.5,83.4 L557.1,85.6 L561.6,76.8 L566.2,81.5 L570.8,78.9 L575.3,74.8 L579.9,73.5 L584.5,70.1 L589.0,73.1 L593.6,74.0 L598.2,73.1 L602.7,75.5 L607.3,74.5 L611.9,81.5 L616.4,73.9 L621.0,80.3 L625.6,89.0 L630.1,90.2 L634.7,90.9 L639.3,91.4 L643.8,92.2 L648.4,74.3 L653.0,54.4 L657.5,38.5 L662.1,25.2 L666.7,36.4 L671.2,55.9 L675.8,71.8 L680.4,83.5 L684.9,80.8 L689.5,90.9 L694.1,94.1 L698.6,84.2 L703.2,91.6 L707.8,98.6 L712.3,95.8 L716.9,104.2 L721.5,99.5 L726.0,94.9 L730.6,96.6 L735.2,98.2 L739.7,102.4 L744.3,99.1 L748.9,98.9 L753.4,88.0 L758.0,86.9 L762.6,78.8 L767.1,78.2 L771.7,72.4 L776.3,57.8 L780.8,49.6 L785.4,48.0 L790.0,49.2 L794.5,53.0 L799.1,59.9 L803.7,72.4 L808.2,74.0 L812.8,79.8 L817.4,86.3 L821.9,87.5 L826.5,84.8 L831.1,84.8 L835.6,78.6 L840.2,74.0 L844.7,78.6 L849.3,70.7 L853.9,68.2 L858.4,66.9 L863.0,73.0 L867.6,74.1 L872.1,74.0 L876.7,75.0 L881.3,76.4 L885.8,73.2 L890.4,72.5 L895.0,76.3 L899.5,84.1 L904.1,85.3 L908.7,86.6 L913.2,98.2 L917.8,93.1 L922.4,90.8 L926.9,90.3 L931.5,82.2 L936.1,67.7 L940.6,48.5 L945.2,26.7 L949.8,37.3 L954.3,50.3 L958.9,66.6 L963.5,84.3 L968.0,87.9 L972.6,82.2 L977.2,85.6 L981.7,93.5 L986.3,95.3 L990.9,96.5 L995.4,88.7 L1000.0,91.3 L1000,120 L0,120 Z" fill="#efebf6" fill-opacity="0.06"/><path d="M0.0,87.1 L4.6,85.9 L9.1,76.6 L13.7,81.1 L18.3,73.1 L22.8,73.8 L27.4,76.9 L32.0,71.3 L36.5,77.8 L41.1,74.0 L45.7,80.1 L50.2,81.6 L54.8,79.2 L59.4,75.7 L63.9,85.7 L68.5,85.2 L73.1,80.3 L77.6,76.0 L82.2,79.8 L86.8,80.9 L91.3,72.3 L95.9,82.4 L100.5,71.0 L105.0,77.0 L109.6,78.2 L114.2,78.1 L118.7,75.3 L123.3,68.2 L127.9,74.6 L132.4,67.5 L137.0,64.8 L141.6,67.6 L146.1,67.6 L150.7,78.7 L155.3,85.7 L159.8,91.0 L164.4,91.0 L168.9,98.0 L173.5,101.1 L178.1,97.8 L182.6,98.4 L187.2,98.6 L191.8,90.4 L196.3,89.5 L200.9,93.3 L205.5,87.5 L210.0,87.0 L214.6,82.0 L219.2,83.8 L223.7,89.7 L228.3,82.0 L232.9,93.8 L237.4,91.3 L242.0,88.2 L246.6,96.6 L251.1,92.8 L255.7,98.2 L260.3,89.4 L264.8,86.0 L269.4,83.3 L274.0,67.9 L278.5,54.1 L283.1,24.5 L287.7,10.8 L292.2,15.8 L296.8,35.7 L301.4,48.6 L305.9,57.2 L310.5,66.8 L315.1,65.9 L319.6,74.6 L324.2,68.0 L328.8,69.9 L333.3,66.2 L337.9,67.5 L342.5,72.0 L347.0,67.5 L351.6,61.2 L356.2,68.1 L360.7,64.1 L365.3,71.3 L369.9,76.4 L374.4,81.1 L379.0,74.9 L383.6,84.2 L388.1,83.1 L392.7,81.5 L397.3,75.8 L401.8,86.4 L406.4,83.1 L411.0,83.8 L415.5,82.0 L420.1,85.5 L424.7,87.9 L429.2,98.0 L433.8,98.9 L438.4,101.8 L442.9,96.8 L447.5,96.7 L452.1,106.8 L456.6,105.8 L461.2,103.6 L465.8,101.6 L470.3,95.9 L474.9,91.8 L479.5,93.1 L484.0,93.6 L488.6,85.8 L493.2,83.7 L497.7,78.4 L502.3,69.9 L506.8,68.8 L511.4,66.3 L516.0,61.2 L520.5,58.9 L525.1,68.1 L529.7,61.7 L534.2,68.7 L538.8,72.6 L543.4,77.1 L547.9,83.7 L552.5,83.4 L557.1,85.6 L561.6,76.8 L566.2,81.5 L570.8,78.9 L575.3,74.8 L579.9,73.5 L584.5,70.1 L589.0,73.1 L593.6,74.0 L598.2,73.1 L602.7,75.5 L607.3,74.5 L611.9,81.5 L616.4,73.9 L621.0,80.3 L625.6,89.0 L630.1,90.2 L634.7,90.9 L639.3,91.4 L643.8,92.2 L648.4,74.3 L653.0,54.4 L657.5,38.5 L662.1,25.2 L666.7,36.4 L671.2,55.9 L675.8,71.8 L680.4,83.5 L684.9,80.8 L689.5,90.9 L694.1,94.1 L698.6,84.2 L703.2,91.6 L707.8,98.6 L712.3,95.8 L716.9,104.2 L721.5,99.5 L726.0,94.9 L730.6,96.6 L735.2,98.2 L739.7,102.4 L744.3,99.1 L748.9,98.9 L753.4,88.0 L758.0,86.9 L762.6,78.8 L767.1,78.2 L771.7,72.4 L776.3,57.8 L780.8,49.6 L785.4,48.0 L790.0,49.2 L794.5,53.0 L799.1,59.9 L803.7,72.4 L808.2,74.0 L812.8,79.8 L817.4,86.3 L821.9,87.5 L826.5,84.8 L831.1,84.8 L835.6,78.6 L840.2,74.0 L844.7,78.6 L849.3,70.7 L853.9,68.2 L858.4,66.9 L863.0,73.0 L867.6,74.1 L872.1,74.0 L876.7,75.0 L881.3,76.4 L885.8,73.2 L890.4,72.5 L895.0,76.3 L899.5,84.1 L904.1,85.3 L908.7,86.6 L913.2,98.2 L917.8,93.1 L922.4,90.8 L926.9,90.3 L931.5,82.2 L936.1,67.7 L940.6,48.5 L945.2,26.7 L949.8,37.3 L954.3,50.3 L958.9,66.6 L963.5,84.3 L968.0,87.9 L972.6,82.2 L977.2,85.6 L981.7,93.5 L986.3,95.3 L990.9,96.5 L995.4,88.7 L1000.0,91.3" fill="none" stroke="#a59eb3" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><line x1="288.2" y1="10.8" x2="288.2" y2="120" stroke="#3be37a" stroke-width="2"/><circle cx="288.2" cy="10.8" r="5" fill="#3be37a" stroke="#19161f" stroke-width="2"/><line x1="662.7" y1="25.2" x2="662.7" y2="120" stroke="#3be37a" stroke-width="2"/><circle cx="662.7" cy="25.2" r="5" fill="#3be37a" stroke="#19161f" stroke-width="2"/><line x1="946.0" y1="26.7" x2="946.0" y2="120" stroke="#3be37a" stroke-width="2"/><circle cx="946.0" cy="26.7" r="5" fill="#3be37a" stroke="#19161f" stroke-width="2"/></svg>
-      <div class="tl-axis" aria-hidden="true"><span style="left:0.00%">0:00</span><span style="left:23.80%">1:00</span><span style="left:47.59%">2:00</span><span style="left:71.39%">3:00</span><span style="right:0">4:12</span></div>
-      <div class="tl-clips">
-        <div class="tl-clip"><span class="t">1:12:40</span><span class="w">1v3 clutch</span></div>
-        <div class="tl-clip"><span class="t">2:47:05</span><span class="w">Chat spike</span></div>
-        <div class="tl-clip"><span class="t">3:58:31</span><span class="w">Funniest line</span></div>
-      </div>
-    </figure>
-  </div>
-</section>
+  </div></section>
 
-<section aria-labelledby="nightTitle">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <h2 id="nightTitle">One night with PeakSense</h2>
+  <section id="free"><div class="wrap sec">
+    <h2>What's free</h2>
+    <div class="body">
+      <p>Nearly everything on this page is free. All seven pages of the menu work on the free version, and so does every tool in the editor. It has no watermark and no limit on clips, and it doesn't expire.</p>
+      <ul class="two">
+        <li>Clips and montages from any stream, as many as you like</li>
+        <li>Every tool in the editor, on any clip, montage or video</li>
+        <li>Editing video files from your PC</li>
+        <li>Your logo, stream pack, channel art, intro and outro</li>
+        <li>The check before you go live</li>
+        <li>Moment marks and warnings while you're live</li>
+        <li>Posting to YouTube and TikTok</li>
+        <li>A queue for the week, with a reminder when each post is due</li>
+        <li>Your views, followers and posts, and each stream's numbers</li>
+        <li>The phone page and the OBS dock</li>
+      </ul>
+      <h3>Pro</h3>
+      <p>Pro is optional. It costs $69 once, and you can try it free for 30 days. It's for having PeakSense do the work when you're not there: it makes clips, a montage and a recap from every new stream, posts them at the hours your viewers are around, and applies one change to a whole batch of clips. A recap of a whole stream, your logo on every video, the deeper breakdowns in Insights and logins for an editor or mods come with it too.</p>
     </div>
-    <ol class="night reveal">
-      <li><span class="when">7:52 PM</span><h3>Getting ready</h3><p>OBS checked, starting soon screen up.</p></li>
-      <li><span class="when">8:00 PM</span><h3>You go live</h3><p>Discord hears about it. Moments get marked.</p></li>
-      <li><span class="when">12:03 AM</span><h3>You end it</h3><p>Clips are cut and captioned while you wind down.</p></li>
-      <li><span class="when">The next week</span><h3>It goes out</h3><p>Pick the good ones over coffee; they post through the week.</p></li>
-    </ol>
-  </div>
-</section>
+  </div></section>
 
-<!-- WHY I BUILT THIS: fill in your photo (e.g. me.jpg), your words and
-     game, then delete the word "hidden" on the next line to show it. -->
-<section aria-labelledby="whyTitle" hidden>
-  <div class="wrap">
-    <h2 id="whyTitle" class="sr-only">Why I built PeakSense</h2>
-    <div class="why">
-      <img src="me.jpg" alt="" width="96" height="96">
-      <div>
-        <blockquote><p>I stream [game] a few nights a week and never had time to cut clips. The tools that do it upload your whole VOD and charge by the minute, so I built one that runs on my own PC.</p></blockquote>
-        <p class="who">GrimmortalDread &middot; <a href="https://www.twitch.tv/grimmortaldread">twitch.tv/grimmortaldread</a></p>
-      </div>
+  <section id="pc"><div class="wrap sec">
+    <h2>It runs on your PC</h2>
+    <div class="body">
+      <p>PeakSense works on the recording OBS already saved, so nothing is uploaded to us. The AI that reads your stream runs on your own graphics card, and the only video that leaves your PC is what you choose to post. There are no credits to buy, so a six-hour stream costs the same as a one-hour one.</p>
+      <p>It is slower than a website with a data centre behind it, and slower again on an older graphics card. It's meant to be started when the stream ends and looked at later.</p>
     </div>
-  </div>
-</section>
-<!-- REAL CLIPS: add three Shorts PeakSense made from your streams
-     (clip1.mp4, clip2.mp4, clip3.mp4 next to this file), then delete
-     "hidden" on the next line. -->
-<section aria-labelledby="clipsTitle" hidden>
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="clipsTitle">Made from my streams</h2>
-      <p>Straight out of PeakSense, no other editor.</p>
-    </div>
-    <div class="shorts">
-      <video src="clip1.mp4" controls preload="metadata" playsinline></video>
-      <video src="clip2.mp4" controls preload="metadata" playsinline></video>
-      <video src="clip3.mp4" controls preload="metadata" playsinline></video>
-    </div>
-  </div>
-</section>
+  </div></section>
 
-<section id="notify" aria-labelledby="notifyTitle">
-  <div class="wrap">
-    <div class="notify">
-      <h2 id="notifyTitle">The Windows download is almost ready</h2>
-      <p class="muted">Leave your email and you'll get one message when it's out. No newsletter.</p>
-      <div class="launchlist-widget" data-key-id="m6QTxF"></div>
-      <p class="fine">Your email is only used to tell you PeakSense has launched. See the <a href="privacy.html">privacy policy</a>.</p>
+  <section id="more"><div class="wrap sec">
+    <h2>Phone, Discord and OBS</h2>
+    <div class="body">
+      <p>There's a phone page for marking a moment while you're live and for going through new clips afterwards. If you have a Discord server, your own bot can announce that you're live, post your new videos and welcome people. In OBS there's a dock with the live controls.</p>
     </div>
-  </div>
-</section>
+  </div></section>
+
+  <section id="who"><div class="wrap sec">
+    <h2>Who makes it</h2>
+    <div class="body">
+      <p>PeakSense is made by one person. I'm GrimmortalDread and I stream Fortnite on Twitch a few nights a week. I never had time to cut my own clips, and the sites that do it wanted the whole stream uploaded and charged by the minute, so I wrote something that runs on my own PC.</p>
+      <p>It started as a clip cutter. After that I added the things I kept needing: an editor, overlays that match, a check that my mic is on before I go live, and somewhere to see what got watched.</p>
+      <p class="sign">GrimmortalDread, twitch.tv/grimmortaldread</p>
+    </div>
+  </div></section>
+
+  <section id="notify"><div class="wrap sec">
+    <h2>It isn't out yet</h2>
+    <div class="body">
+      <p>Leave your email and you'll get one message when the Windows download is ready. That's the only thing it's used for.</p>
+      <div class="notify-box"><div class="launchlist-widget" data-key-id="m6QTxF"></div></div>
+      <p class="muted small">See the <a href="privacy.html">privacy policy</a>.</p>
+    </div>
+  </div></section>
 </main>
-<footer>
-  <div class="wrap">
-    <div>
-      <a class="brand" href="./" aria-label="PeakSense home"><img src="brand/peaksense-logo-dark.svg" alt="PeakSense" width="152" height="26"></a>
-      <p style="margin-top:14px; max-width:320px;">Everything around your stream, on your own Windows PC. Free, with a one-time Pro.</p>
-    </div>
-    <div>
-      <h2>Product</h2>
-      <ul>
-        <li><a href="features.html">Features</a></li>
-        <li><a href="pro.html">Pro</a></li>
-        <li><a href="compare.html">Compare</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-        <li><a href="./#notify">Get notified</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Legal</h2>
-      <ul>
-        <li><a href="privacy.html">Privacy</a></li>
-        <li><a href="terms.html">Terms</a></li>
-        <li><a href="data-deletion.html">Data deletion</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Contact</h2>
-      <ul>
-        <li><a href="mailto:support@peaksense.net">support@peaksense.net</a></li>
-        <li><a href="https://www.twitch.tv/grimmortaldread">Twitch</a></li>
-        <li><a href="https://www.youtube.com/@grimmortaldread">YouTube</a></li>
-        <li><a href="https://www.tiktok.com/@grimmortaldread">TikTok</a></li>
-        <li><a href="https://kick.com/grimmortaldread">Kick</a></li>
-      </ul>
-    </div>
-    <p class="legal">&copy; 2026 PeakSense. Twitch, YouTube, TikTok, Kick, Instagram and Facebook are trademarks of their owners; PeakSense isn't affiliated with or endorsed by them.</p>
-  </div>
-</footer>
-<script src="site.js"></script>
+
+<footer><div class="wrap">
+  <nav aria-label="Pages"><a href="./">Home</a><a href="editor.html">Editor</a><a href="pro.html">Free and Pro</a><a href="compare.html">Compare</a><a href="faq.html">Help</a></nav>
+  <nav aria-label="Legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="data-deletion.html">Data deletion</a><span>support@peaksense.net</span></nav>
+  <p>&copy; 2026 PeakSense. Twitch, YouTube, TikTok, Kick and OBS are trademarks of their owners. PeakSense isn't affiliated with or endorsed by them.</p>
+</div></footer>
+<script src="peak.js"></script>
+<script src="https://getlaunchlist.com/js/widget.js" defer></script>
 </body>
 </html>
