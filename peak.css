@@ -124,3 +124,13 @@ footer a { color: var(--muted); }
   dl.terms { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   dl.terms dd { margin-bottom: 12px; }
 }
+
+/* a page's top with no picture beside it (Free and Pro, Compare, Help) */
+.top.solo .wrap { grid-template-columns: minmax(0, 1fr); }
+.top.solo .words > p { max-width: var(--measure); }
+ol.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; max-width: var(--measure); }
+.qa { display: grid; gap: 6px; max-width: var(--measure); }
+.qa + .qa { margin-top: 10px; }
+.qa p { color: var(--muted); }
+.tablewrap.wide { max-width: none; }
+.tablewrap.wide table { min-width: 800px; }
