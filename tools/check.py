@@ -11,7 +11,7 @@ law's, and the platforms' reviews read them as they are):
 - no hidden platform is named (Instagram, Facebook, Threads until Meta's review
   passes), and no offered one the site doesn't name yet (site-facts.json's
   site_waits: Bluesky until one clip has gone out from a real account);
-- no "[" placeholder, no "viral", "instantly" or a count of users;
+- no "[" placeholder, no stray backslash, no "viral", "instantly" or a count of users;
 - the words, as PeakSense's docs/site/README.md "How it is written" rules
   them out where a script can find them (lifted from its
   docs/audit/scripts/31/words.py): the ruled-out words and turns, an em dash,
@@ -174,6 +174,8 @@ def name_finds(raw, waiting):
             out.append(("a platform the site doesn't name yet (" + why + ")", name))
     for m in re.finditer(r"\[[^\]]{0,40}\]", text):
         out.append(("a placeholder", m.group(0)))
+    for m in re.finditer(r".{0,20}\\.{0,20}", text):          # (a stray backslash, as "What\\'s new" was on every menu, Nov 29)
+        out.append(("a stray backslash", m.group(0)))
     for pat, what in PUFF:
         m = re.search(pat, text, re.I)
         if m:

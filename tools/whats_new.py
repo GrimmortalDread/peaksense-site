@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """
-What's new (new.html) from the app's release notes.
+What's new (new.html) from the app's release notes: for after launch. The page
+was taken off before launch (the owner, Nov 29: "the software hasnt even been
+released"); bring it back with its menu and footer links, and this fills it.
 
 PeakSense's docs/release-notes.md is the one place a change is written; its
 tools/site_facts.py puts the notes in site-facts.json (whats_new). This fills
