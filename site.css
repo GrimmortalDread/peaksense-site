@@ -192,7 +192,7 @@ footer .legal { grid-column: 1 / -1; border-top: 1px solid var(--border); paddin
 /* ---------- The opening scene (home) ----------
    A stream's activity line draws across a dark, letterboxed frame; its
    three peaks light up and a Short rises out of each. Pure HTML/CSS. */
-.cine { position: relative; overflow: hidden; border-bottom: 1px solid var(--border); background:
+.cine { position: relative; overflow: hidden; border-bottom: 1px solid var(--border); padding-top: 0; background:
   radial-gradient(120% 90% at 50% 0%, #1d1826 0%, var(--bg) 62%); isolation: isolate; }
 .cine::before { /* film grain */
   content: ""; position: absolute; inset: -50%; z-index: 3; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
@@ -203,14 +203,11 @@ footer .legal { grid-column: 1 / -1; border-top: 1px solid var(--border); paddin
   background: radial-gradient(90% 80% at 50% 45%, transparent 55%, rgba(0,0,0,.65) 100%); }
 @keyframes grain { 0% { transform: translate(0,0); } 20% { transform: translate(-3%,2%); } 40% { transform: translate(2%,-3%); }
   60% { transform: translate(-2%,-1%); } 80% { transform: translate(3%,1%); } 100% { transform: translate(0,0); } }
-.cine-bars { position: absolute; left: 0; right: 0; height: 0; background: #000; z-index: 4; animation: bars 1.4s cubic-bezier(.2,.7,.2,1) .1s forwards; }
-.cine-bars.top { top: 0; } .cine-bars.bottom { bottom: 0; }
-@keyframes bars { to { height: clamp(10px, 2.4vw, 26px); } }
 .cine-backdrop { position: absolute; inset: -6%; z-index: 0; background: url("app-home.webp") center / cover no-repeat;
   opacity: .06; filter: blur(10px) saturate(.7); animation: pushin 26s ease-out forwards; }
 @keyframes pushin { from { transform: scale(1.12) translateY(2%); } to { transform: scale(1.0) translateY(0); } }
 .cine .wrap { position: relative; z-index: 5; display: grid; gap: 22px; justify-items: center; text-align: center;
-  padding-top: clamp(64px, 9vw, 120px); padding-bottom: 0; }
+  padding-top: clamp(32px, 18vh, 192px); padding-bottom: 0; }          /* (less on a short or zoomed-in screen: the buttons stay on the first screen) */
 .cine h1 { font-size: clamp(38px, 6vw, 76px); max-width: 20ch; }
 .cine h1 .dim { color: var(--muted); }
 .cine .lede { font-size: clamp(17px, 1.6vw, 20px); color: var(--muted); max-width: 640px; }
@@ -334,7 +331,6 @@ footer .legal { grid-column: 1 / -1; border-top: 1px solid var(--border); paddin
 
 @media (prefers-reduced-motion: reduce) {
   .cine::before, .cine-backdrop, .short .game::before { animation: none; }
-  .cine-bars { animation: none; height: clamp(10px, 2.4vw, 26px); }
   .cine-copy > *, .short { animation: none; opacity: 1; transform: translate(-50%, 0); }
   .cine-copy > * { transform: none; }
   .scene .line { animation: none; stroke-dashoffset: 0; }
