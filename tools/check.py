@@ -19,7 +19,8 @@ law's, and the platforms' reviews read them as they are):
   words or fewer, and Pro named in more than one section of a page (the menu
   and the footer, which name the Free and Pro page, aren't counted);
 - the price and the trial's days are site-facts.json's, which PeakSense's
-  tools/site_facts.py writes from the app;
+  tools/site_facts.py writes from the app, and What's new is its release
+  notes (tools/whats_new.py);
 - every picture, script, style and link on the site exists;
 - each page is whole with scripts off: a heading, the email box, nothing
   hidden in its HTML;
@@ -264,6 +265,11 @@ def check(root, browser=True):
         if os.path.exists(p):
             for what, where in link_finds(open(p, encoding="utf-8").read(), root):
                 found.append((legal, what, where))
+    if os.path.exists(os.path.join(root, "new.html")) and os.path.abspath(root) == ROOT:
+        import subprocess
+        r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "whats_new.py"), "--check"], capture_output=True, text=True)
+        if r.returncode:
+            found.append(("new.html", "What's new is behind site-facts.json", "run python3 tools/whats_new.py"))
     if browser:
         found += browser_finds(root, names + [n for n in LEGAL if os.path.exists(os.path.join(root, n))])
     return found
