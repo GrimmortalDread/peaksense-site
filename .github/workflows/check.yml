@@ -1,0 +1,16 @@
+# The site's check (tools/check.py) before a page goes up: the words, the platforms, the app's facts,
+# every link and picture, each page whole with scripts off, the legal pages in place.
+name: Check the site
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 tools/check.py --no-browser
