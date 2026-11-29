@@ -2,23 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FAQ | PeakSense</title>
-<meta name="description" content="Answers about PeakSense: pricing, privacy, where streams come from, system requirements, licensing and posting limits.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Help | PeakSense</title>
+<meta name="description" content="How to start with PeakSense, what your PC needs, and answers about posting, whose streams it uses, where files are kept and how to delete everything.">
 <link rel="canonical" href="https://peaksense.net/faq.html">
 <meta name="theme-color" content="#0f0d13">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://peaksense.net/faq.html">
 <meta property="og:site_name" content="PeakSense">
-<meta property="og:title" content="FAQ | PeakSense">
-<meta property="og:description" content="Answers about PeakSense: pricing, privacy, where streams come from, system requirements, licensing and posting limits.">
+<meta property="og:title" content="Help | PeakSense">
+<meta property="og:description" content="How to start with PeakSense, what your PC needs, and answers about posting, whose streams it uses, where files are kept and how to delete everything.">
 <meta property="og:image" content="https://peaksense.net/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The PeakSense logo on black">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="FAQ | PeakSense">
-<meta name="twitter:description" content="Answers about PeakSense: pricing, privacy, where streams come from, system requirements, licensing and posting limits.">
+<meta name="twitter:title" content="Help | PeakSense">
+<meta name="twitter:description" content="How to start with PeakSense, what your PC needs, and answers about posting, whose streams it uses, where files are kept and how to delete everything.">
 <meta name="twitter:image" content="https://peaksense.net/og.png">
 <link rel="icon" href="favicon.ico?v=3" sizes="any">
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
@@ -26,199 +26,88 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/Archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Figtree-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css">
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "FAQPage",
- "mainEntity": [
-  {
-   "@type": "Question",
-   "name": "How much does PeakSense cost?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "The free version is the real product: no time limit, every tool, no caps and no watermark. Pro is a one-time $69 for everything that runs without a click, like automatic processing, scheduled posting and live capture on Twitch. No subscription, no per-clip charges."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Does PeakSense upload my videos anywhere?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "No. Recording, detection, clipping and captions all run on your computer. PeakSense only goes online to do things you set up: check your own channel for new streams, download one of your own Twitch VODs, or post a clip to your own account. It never downloads from YouTube. The privacy policy lists exactly what's sent where."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Where do my streams come from?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "The best way is to connect OBS: every stream lands in PeakSense when you stop, with moments already found. You can also drop in a file, watch a folder (YouTube Studio or Twitch downloads, ShadowPlay, ReLive), or pick a past broadcast from your own connected Twitch channel. Kick VODs work by pasting the link. For a stream you broadcast on YouTube, use your OBS recording or the file you download from YouTube Studio: PeakSense never downloads from YouTube."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Won't recordings fill up my drive?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "By default PeakSense keeps the recordings it made for 30 days, then moves them to the Recycle Bin. You can change that, set a size limit, pin streams to keep, or shrink processed streams to a 720p copy plus full-quality footage around your clips. Your own files are never touched unless you allow it."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "What kind of computer do I need?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "A Windows 10 or 11 PC with about 20 GB free for the app and models, plus room for recordings. A graphics card makes it fast: NVIDIA or AMD both work, and PeakSense picks settings that suit yours the first time it starts. CPU-only PCs work too, just slower. Making logos and a mascot with AI happens on your graphics card as well, and works best with 8 GB of graphics memory or more."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Do I need to install anything else?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "No. Optional free extras unlock more: OBS Studio 28 or newer to record and watch your streams live, Ollama for AI scoring, and a Hugging Face account for labelling who's talking on co-streams."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "How does the license work?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "You get a key that starts with PS-. Paste it into Settings and you're done. It never expires and is checked offline."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Should I record to MKV or MP4 in OBS?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Keep OBS on MKV (or Hybrid MP4). MKV survives a crash or power cut. When your stream ends, PeakSense converts it to MP4 in seconds without re-encoding, so there's no quality loss."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Can I use it from my phone?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Yes, while PeakSense runs on your PC. Install Tailscale on both, set a password in Settings, Phone access, and scan the QR code. Your phone gets the dashboard and a big Mark this moment button. PeakSense is never opened to your Wi-Fi or the internet."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Is there a limit on YouTube uploads?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Not from us. YouTube limits how many videos an app can upload per day, and until PeakSense completes YouTube's review, uploads from it stay private. PeakSense shows how much of the daily limit is left."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Can it post to Instagram and Facebook?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Yes, as Reels. Instagram needs a Creator or Business account, a free switch in Instagram's settings. Facebook Pages can be connected separately. Until Meta finishes reviewing PeakSense, posting there is limited to test accounts."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "What about TikTok?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Until PeakSense finishes TikTok's audit, posts land as private (only you can see them), and scheduled clips go to your drafts. The dashboard says so plainly."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "How is this different from other clip tools?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Most clip tools start once the VOD exists and stop once the clip is cut. PeakSense covers the whole thing: your logo and overlays before you go live, marking moments while you play, then clips, montages, recaps, thumbnails and a posting schedule after. It runs on your computer, so your footage never gets uploaded, and there are no credits. The comparison has the details."
-   }
-  }
- ]
-}
-</script>
+<link rel="stylesheet" href="peak.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="nav" id="top">
-  <div class="wrap">
-    <a class="brand" href="./" aria-label="PeakSense home"><img src="brand/peaksense-logo-dark.svg" alt="PeakSense" width="152" height="26"></a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
-    <nav class="nav-links" id="navLinks" aria-label="Main">
-      <a href="./">Home</a>
-      <a href="features.html">Features</a>
-      <a href="pro.html">Pro</a>
-      <a href="compare.html">Compare</a>
-      <a href="faq.html" aria-current="page">FAQ</a>
-      <a href="mailto:support@peaksense.net">Contact</a>
-      <a class="btn btn-primary" href="./#notify">Get notified</a>
-    </nav>
-  </div>
-</header>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="./" aria-label="PeakSense home">
+    <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><path d="M19 10 H9 V54 H19" fill="none" stroke="#efebf6" stroke-width="6.5"/><path d="M45 10 H55 V54 H45" fill="none" stroke="#efebf6" stroke-width="6.5"/><path d="M16 48 L26 31 L30.5 37 L37 17 L48 48 Z" fill="#3be37a" stroke="#3be37a" stroke-width="2" stroke-linejoin="round"/></svg>
+    <span>PEAK<b>SENSE</b></span>
+  </a>
+  <nav class="navlinks" aria-label="Site">
+    <a href="./#parts">What's in it</a>
+    <a href="editor.html">Editor</a>
+    <a href="./#free">What's free</a>
+    <a href="compare.html">Compare</a>
+    <a class="btn go" href="#notify">Get notified</a>
+  </nav>
+</div></header>
+
 <main id="main">
-<section aria-labelledby="faqTitle">
-  <div class="wrap">
-    <div class="section-head head-center">
-      <h1 id="faqTitle">Questions</h1>
-      <p>Can't find yours? Email <a href="mailto:support@peaksense.net">support@peaksense.net</a>.</p>
+  <section class="top solo"><div class="wrap">
+    <div class="words">
+      <a class="back" href="./#parts">Back to the home page</a>
+      <h1>Help</h1>
+      <p>How to start, what your PC needs, and answers to the questions people ask most. If yours isn't here, write to support@peaksense.net.</p>
+      <div class="row"><a class="btn go" href="#notify">Get notified</a></div>
+      <p class="muted small">Part of PeakSense. Windows 10 and 11.</p>
     </div>
-    <div class="faq">
-      <details><summary>How much does PeakSense cost?</summary><p>The free version is the real product: no time limit, every tool, no caps and no watermark. Pro is a one-time $69 for everything that runs without a click, like automatic processing, scheduled posting and live capture on Twitch. No subscription, no per-clip charges.</p></details>
-      <details><summary>Does PeakSense upload my videos anywhere?</summary><p>No. Recording, detection, clipping and captions all run on your computer. PeakSense only goes online to do things you set up: check your own channel for new streams, download one of your own Twitch VODs, or post a clip to your own account. It never downloads from YouTube. The <a href="privacy.html">privacy policy</a> lists exactly what's sent where.</p></details>
-      <details><summary>Where do my streams come from?</summary><p>The best way is to connect OBS: every stream lands in PeakSense when you stop, with moments already found. You can also drop in a file, watch a folder (YouTube Studio or Twitch downloads, ShadowPlay, ReLive), or pick a past broadcast from your own connected Twitch channel. Kick VODs work by pasting the link. For a stream you broadcast on YouTube, use your OBS recording or the file you download from YouTube Studio: PeakSense never downloads from YouTube.</p></details>
-      <details><summary>Won't recordings fill up my drive?</summary><p>By default PeakSense keeps the recordings it made for 30 days, then moves them to the Recycle Bin. You can change that, set a size limit, pin streams to keep, or shrink processed streams to a 720p copy plus full-quality footage around your clips. Your own files are never touched unless you allow it.</p></details>
-      <details><summary>What kind of computer do I need?</summary><p>A Windows 10 or 11 PC with about 20 GB free for the app and models, plus room for recordings. A graphics card makes it fast: NVIDIA or AMD both work, and PeakSense picks settings that suit yours the first time it starts. CPU-only PCs work too, just slower. Making logos and a mascot with AI happens on your graphics card as well, and works best with 8 GB of graphics memory or more.</p></details>
-      <details><summary>Do I need to install anything else?</summary><p>No. Optional free extras unlock more: OBS Studio 28 or newer to record and watch your streams live, Ollama for AI scoring, and a Hugging Face account for labelling who's talking on co-streams.</p></details>
-      <details><summary>How does the license work?</summary><p>You get a key that starts with PS-. Paste it into Settings and you're done. It never expires and is checked offline.</p></details>
-      <details><summary>Should I record to MKV or MP4 in OBS?</summary><p>Keep OBS on MKV (or Hybrid MP4). MKV survives a crash or power cut. When your stream ends, PeakSense converts it to MP4 in seconds without re-encoding, so there's no quality loss.</p></details>
-      <details><summary>Can I use it from my phone?</summary><p>Yes, while PeakSense runs on your PC. Install Tailscale on both, set a password in Settings, Phone access, and scan the QR code. Your phone gets the dashboard and a big Mark this moment button. PeakSense is never opened to your Wi-Fi or the internet.</p></details>
-      <details><summary>Is there a limit on YouTube uploads?</summary><p>Not from us. YouTube limits how many videos an app can upload per day, and until PeakSense completes YouTube's review, uploads from it stay private. PeakSense shows how much of the daily limit is left.</p></details>
-      <details><summary>Can it post to Instagram and Facebook?</summary><p>Yes, as Reels. Instagram needs a Creator or Business account, a free switch in Instagram's settings. Facebook Pages can be connected separately. Until Meta finishes reviewing PeakSense, posting there is limited to test accounts.</p></details>
-      <details><summary>What about TikTok?</summary><p>Until PeakSense finishes TikTok's audit, posts land as private (only you can see them), and scheduled clips go to your drafts. The dashboard says so plainly.</p></details>
-      <details><summary>How is this different from other clip tools?</summary><p>Most clip tools start once the VOD exists and stop once the clip is cut. PeakSense covers the whole thing: your logo and overlays before you go live, marking moments while you play, then clips, montages, recaps, thumbnails and a posting schedule after. It runs on your computer, so your footage never gets uploaded, and there are no credits. The <a href="compare.html">comparison</a> has the details.</p></details>
+
+  </div></section>
+  <section><div class="wrap sec">
+    <h2>Getting started</h2>
+    <div class="body">
+      <ol class="steps">
+        <li>Install PeakSense.</li>
+        <li>Connect Twitch and pick one of your streams, or try the two-minute sample.</li>
+        <li>Look through your first clips.</li>
+        <li>Change one in the editor.</li>
+        <li>Post it.</li>
+      </ol>
     </div>
-  </div>
-</section>
+  </div></section>
+  <section><div class="wrap sec">
+    <h2>What your PC needs</h2>
+    <div class="body">
+      <p>Windows 10 or 11, about 20 GB free for the app and its models, and room for your recordings. A graphics card makes it much faster. NVIDIA and AMD cards both work, and PeakSense picks the settings for yours the first time it starts. A PC without one works too, more slowly.</p>
+    </div>
+  </div></section>
+  <section><div class="wrap sec">
+    <h2>Questions</h2>
+    <div class="body">
+      <div class="qa"><h3>Where can it post?</h3><p>To YouTube and TikTok, from a clip's card, the editor or the queue. Until YouTube has reviewed PeakSense, uploads to YouTube stay private and you make each one public in YouTube Studio. Scheduled TikTok posts land in your TikTok inbox, with a reminder on your phone.</p></div>
+      <div class="qa"><h3>Whose streams can it use?</h3><p>Only your own. It brings in your OBS recordings, streams from your own Twitch and Kick channels, a download from your YouTube Studio, or a video file. It never downloads anything from YouTube.</p></div>
+      <div class="qa"><h3>Where are my files kept?</h3><p>On your PC, in the folder you pick for the Library. Recordings and clips are never uploaded to us.</p></div>
+      <div class="qa"><h3>What leaves my PC?</h3><p>Only what you ask for: checking your own channels for new streams, downloading one of your own Twitch or Kick streams, and the clips you post. The <a href="privacy.html">privacy policy</a> lists what is sent where.</p></div>
+      <div class="qa"><h3>Will recordings fill up my drive?</h3><p>Not by themselves, because nothing is deleted unless you turn on clean-up in Settings, Storage. Then you can set an age or a size limit, see what would go before it goes, and keep any stream. A stream that isn't made into clips yet is never touched, and what is removed goes to the Recycle Bin.</p></div>
+      <div class="qa"><h3>Should OBS record to MKV or MP4?</h3><p>MKV, or Hybrid MP4. An MKV recording survives a crash or a power cut. When the stream ends, PeakSense turns it into an MP4 in seconds without re-encoding, so nothing is lost.</p></div>
+      <div class="qa"><h3>How do I delete everything?</h3><p>The <a href="data-deletion.html">data deletion page</a> has the steps. Deleting PeakSense's data never deletes anything you posted.</p></div>
+      <div class="qa"><h3>How does the key work?</h3><p>Pro comes as a key that starts with PS-. You paste it into PeakSense and it's on. It doesn't expire and it's checked without going online. Pro is $69 once.</p></div>
+    </div>
+  </div></section>
+  <section><div class="wrap sec">
+    <h2>Contact</h2>
+    <div class="body">
+      <p>Write to support@peaksense.net.</p>
+    </div>
+  </div></section>
+  <section id="notify"><div class="wrap sec">
+    <h2>It isn't out yet</h2>
+    <div class="body">
+      <p>Leave your email and you'll get one message when the Windows download is ready. That's the only thing it's used for.</p>
+      <div class="notify-box"><div class="launchlist-widget" data-key-id="m6QTxF"></div></div>
+      <p class="muted small">See the <a href="privacy.html">privacy policy</a>.</p>
+    </div>
+  </div></section>
 </main>
-<footer>
-  <div class="wrap">
-    <div>
-      <a class="brand" href="./" aria-label="PeakSense home"><img src="brand/peaksense-logo-dark.svg" alt="PeakSense" width="152" height="26"></a>
-      <p style="margin-top:14px; max-width:320px;">A stream clipper that runs on your own Windows PC. Free, with a one-time Pro.</p>
-    </div>
-    <div>
-      <h2>Product</h2>
-      <ul>
-        <li><a href="features.html">Features</a></li>
-        <li><a href="pro.html">Pro</a></li>
-        <li><a href="compare.html">Compare</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-        <li><a href="./#notify">Get notified</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Legal</h2>
-      <ul>
-        <li><a href="privacy.html">Privacy</a></li>
-        <li><a href="terms.html">Terms</a></li>
-        <li><a href="data-deletion.html">Data deletion</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Contact</h2>
-      <ul>
-        <li><a href="mailto:support@peaksense.net">support@peaksense.net</a></li>
-        <li><a href="https://www.twitch.tv/grimmortaldread">Twitch</a></li>
-        <li><a href="https://www.youtube.com/@grimmortaldread">YouTube</a></li>
-        <li><a href="https://www.tiktok.com/@grimmortaldread">TikTok</a></li>
-        <li><a href="https://kick.com/grimmortaldread">Kick</a></li>
-      </ul>
-    </div>
-    <p class="legal">&copy; 2026 PeakSense. Twitch, YouTube, TikTok, Kick, Instagram and Facebook are trademarks of their owners; PeakSense isn't affiliated with or endorsed by them.</p>
-  </div>
-</footer>
-<script src="site.js"></script>
+
+<footer><div class="wrap">
+  <nav aria-label="Pages"><a href="./">Home</a><a href="live.html">Live</a><a href="make.html">Clips and montages</a><a href="editor.html">Editor</a><a href="publish.html">Publish</a><a href="insights.html">Insights</a><a href="brand.html">Brand</a><a href="pro.html">Free and Pro</a><a href="compare.html">Compare</a><a href="faq.html">Help</a></nav>
+  <nav aria-label="Legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="data-deletion.html">Data deletion</a><span>support@peaksense.net</span></nav>
+  <p>&copy; 2026 PeakSense. Twitch, YouTube, TikTok, Kick and OBS are trademarks of their owners. PeakSense isn't affiliated with or endorsed by them.</p>
+</div></footer>
+<script src="peak.js"></script>
+<script src="https://getlaunchlist.com/js/widget.js" defer></script>
 </body>
 </html>

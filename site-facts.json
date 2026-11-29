@@ -1,0 +1,115 @@
+{
+  "from": "PeakSense, tools/site_facts.py",
+  "price": "$69",
+  "trial_days": 30,
+  "platforms": [
+    "YouTube",
+    "TikTok",
+    "Bluesky"
+  ],
+  "site_platforms": [
+    "YouTube",
+    "TikTok"
+  ],
+  "site_waits": {
+    "Bluesky": "named once one clip has gone out from a real account (its test only met a stand-in)"
+  },
+  "free": [
+    "Every tool in the editor on any clip: captions, layouts, text, zoom, sound and cuts",
+    "Clips and montages from any stream, as many as you like, at full quality",
+    "No PeakSense watermark, no caps and no trial clock",
+    "Post any clip now, and plan your queue with a reminder at each post’s time",
+    "Your own numbers on Insights: views, posts and every stream"
+  ],
+  "groups": [
+    {
+      "id": "after_stream",
+      "title": "After every stream",
+      "pro": "Each new stream becomes clips, a montage and a recap on its own, ready when you sit down.",
+      "free": "Clips and montages from any stream in one click, as many as you like, at full quality.",
+      "features": [
+        "Make clips from every new stream by itself",
+        "Build a montage automatically after each stream",
+        "Live auto-capture on Twitch",
+        "Automatic second look",
+        "Weekly Peak on a schedule",
+        "Long-form stream recap with chapters",
+        "Monthly Stream Wrapped",
+        "Daily morning report",
+        "Learn from post performance",
+        "Switch the Twitch category when the game changes",
+        "Your stream on YouTube polished after every stream",
+        "A written recap after every stream",
+        "An audio version of every stream"
+      ]
+    },
+    {
+      "id": "posting",
+      "title": "Posting for you",
+      "pro": "Clips go out at the hours your audience shows up, on the platforms you pick, even when you're away.",
+      "free": "Post any clip now, and plan your queue with a reminder at each post's time.",
+      "features": [
+        "Scheduled auto-posting",
+        "Post at the hours your audience shows up",
+        "Hook text on scheduled posts",
+        "Title A/B testing on YouTube",
+        "Thumbnail A/B tests on long videos",
+        "Series & playlists on YouTube",
+        "Post big moments automatically while live",
+        "Keep Twitch's schedule and Discord's events in step"
+      ]
+    },
+    {
+      "id": "bulk",
+      "title": "Many at once",
+      "pro": "Trim, reframe, caption, queue or re-cut many clips in one go.",
+      "free": "Every edit on any clip, one clip at a time.",
+      "features": [
+        "Get HD for many",
+        "Schedule selected clips",
+        "Trim selected clips",
+        "Reframe selected clips",
+        "Apply captions to selected clips",
+        "Queue selected clips",
+        "Save for every platform",
+        "Update every render to the current logo"
+      ]
+    },
+    {
+      "id": "extras",
+      "title": "Extras",
+      "pro": "Your logo and brand kit, sound effects and stickers on every clip by themselves, music taken out, the crop following the action, thumbnails and caption languages made for you, and deeper insights.",
+      "free": "Full-quality clips with captions and no PeakSense logo, as many as you like, and every tool by hand on one clip.",
+      "features": [
+        "Advanced analytics",
+        "Your logo on every video",
+        "Brand kit on everything made automatically",
+        "Sound effects placed on the moments automatically",
+        "AI thumbnails made for every long video by itself",
+        "Stickers placed on the moments automatically",
+        "Captions in more languages on many clips at once",
+        "Crop that follows the action, on every clip by itself",
+        "Stream music taken out of every clip by itself"
+      ]
+    },
+    {
+      "id": "team",
+      "title": "Team & assistants",
+      "pro": "Your editor and mods get their own logins, and AI assistants can work PeakSense for you.",
+      "free": "PeakSense on this PC, with everything you make kept here.",
+      "features": [
+        "Editor and mod logins",
+        "Control PeakSense from Claude and other AI assistants"
+      ]
+    }
+  ],
+  "insights_free": [
+    "days",
+    "totals",
+    "tiles",
+    "daily",
+    "daily_before",
+    "daily_views",
+    "streams"
+  ]
+}
