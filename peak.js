@@ -33,3 +33,29 @@
   tour.classList.add('tabbed');
   show(0);
 })();
+
+// The videos under Who makes it play on the page. Until someone presses play, the page loads nothing from
+// YouTube: each is its own still, linking to the video (so with scripts off it opens on YouTube). Pressing
+// it puts YouTube's player, from youtube-nocookie.com, in the still's place (privacy.html, section 10).
+(function () {
+  [].forEach.call(document.querySelectorAll('.made figure[data-yt]'), function (fig) {
+    var a = fig.querySelector('a.watch'), img = a && a.querySelector('img');
+    if (!a || !img) return;
+    var name = fig.getAttribute('data-title') || img.alt;
+    a.classList.add('playable');
+    a.setAttribute('aria-label', 'Play ' + name + ' here');
+    a.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;          // (a new tab still opens it on YouTube)
+      e.preventDefault();
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(fig.getAttribute('data-yt')) + '?autoplay=1&rel=0&playsinline=1';
+      f.title = name;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.setAttribute('allowfullscreen', '');
+      f.style.aspectRatio = img.getAttribute('width') + ' / ' + img.getAttribute('height');
+      fig.style.width = Math.round(fig.getBoundingClientRect().width) + 'px';          // (the player takes the still's place at the still's size)
+      a.replaceWith(f);
+      f.focus();
+    });
+  });
+})();
