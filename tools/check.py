@@ -21,6 +21,7 @@ law's, and the platforms' reviews read them as they are):
 - the price and the trial's days are site-facts.json's, which PeakSense's
   tools/site_facts.py writes from the app, and What's new is its release
   notes (tools/whats_new.py);
+- the pages match the download switch, download.json (tools/download.py);
 - every picture, script, style and link on the site exists;
 - each page is whole with scripts off: a heading, the email box, nothing
   hidden in its HTML;
@@ -218,8 +219,8 @@ def whole_finds(raw, name=""):
         out.append(("no main part", ""))
     if "<h1" not in main:
         out.append(("no heading at the top", ""))
-    if name == "index.html" and 'id="notify"' not in main:          # (the old design: the email box is on Home)
-        out.append(("no email box at the end", ""))
+    if name == "index.html" and 'id="notify"' not in main and 'id="download"' not in main:     # (Home ends with the email box, or the download once it's on)
+        out.append(("no email box or download at the end", ""))
     for m in re.finditer(r"<[a-z]+[^>]*(\shidden\b|display:\s*none|data-off)[^>]*>", main):
         out.append(("something hidden with scripts off", m.group(0)[:80]))
     return out
@@ -287,6 +288,12 @@ def check(root, browser=True):
         r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "whats_new.py"), "--check"], capture_output=True, text=True)
         if r.returncode:
             found.append(("new.html", "What's new is behind site-facts.json", "run python3 tools/whats_new.py"))
+    dl = os.path.join(root, "tools", "download.py")
+    if os.path.exists(dl) and os.path.exists(os.path.join(root, "download.json")):
+        import subprocess
+        r = subprocess.run([sys.executable, dl, "--check"], capture_output=True, text=True)
+        if r.returncode:
+            found.append(("download.json", "the pages don't match the download switch", r.stdout.strip().replace("\n", "; ")[:200]))
     if browser:
         found += browser_finds(root, names + [n for n in LEGAL if os.path.exists(os.path.join(root, n))])
     check.notes = notes
