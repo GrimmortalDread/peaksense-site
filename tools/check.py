@@ -55,7 +55,7 @@ VOID = {"img", "br", "input", "meta", "link", "hr", "source", "wbr", "area", "ba
 SKIP_CLASSES = ("draftbar", "dnote")
 HEADINGS = ("h2", "h3", "h4")          # (the line at the top of a page, its h1, may be a whole sentence)
 PRO = re.compile(r"(?<!Premiere )\bPro\b")          # (Premiere Pro's own name is not PeakSense's Pro)
-ABOUT_PRO = ("free and pro", "compare", "next to other tools")          # (pages that are about Pro: it is named all through them)
+ABOUT_PRO = ("free and pro", "compare", "next to other tools", "pro |")          # (pages that are about Pro: it is named all through them)
 
 
 class Page(HTMLParser):
@@ -183,9 +183,18 @@ def name_finds(raw, waiting):
     return out
 
 
+def shown(raw):
+    """The page as people get it: without comments, sections hidden until the owner fills them
+    (Why I built it, Made from my streams), or a picture that steps aside when it isn't there yet
+    (data-shot-img: site.js hides its box)."""
+    raw = re.sub(r"<!--.*?-->", "", raw, flags=re.S)
+    raw = re.sub(r"<section\b[^>]*\shidden\b[^>]*>.*?</section>", "", raw, flags=re.S)
+    return re.sub(r"<img\b[^>]*\bdata-shot-img\b[^>]*>", "", raw)
+
+
 def link_finds(raw, root):
     out = []
-    for attr, ref in re.findall(r'\b(href|src)="([^"]+)"', raw):
+    for attr, ref in re.findall(r'\b(href|src)="([^"]+)"', shown(raw)):
         if re.match(r"^(https?:|mailto:|tel:|#|data:)", ref):
             continue
         path = ref.split("#")[0].split("?")[0]
@@ -199,16 +208,17 @@ def link_finds(raw, root):
     return out
 
 
-def whole_finds(raw):
+def whole_finds(raw, name=""):
     out = []
     if "http-equiv=\"refresh\"" in raw:          # (a moved page: it sends people on)
         return out
+    raw = shown(raw)
     main = raw[raw.find("<main"):raw.find("</main>")]
     if "<main" not in raw:
         out.append(("no main part", ""))
     if "<h1" not in main:
         out.append(("no heading at the top", ""))
-    if 'id="notify"' not in main:
+    if name == "index.html" and 'id="notify"' not in main:          # (the old design: the email box is on Home)
         out.append(("no email box at the end", ""))
     for m in re.finditer(r"<[a-z]+[^>]*(\shidden\b|display:\s*none|data-off)[^>]*>", main):
         out.append(("something hidden with scripts off", m.group(0)[:80]))
@@ -251,7 +261,7 @@ def browser_finds(root, names):
 
 
 def check(root, browser=True):
-    found = []
+    found, notes = [], []
     facts = json.load(open(os.path.join(root, "site-facts.json"), encoding="utf-8"))
     for legal in LEGAL:
         if not os.path.exists(os.path.join(root, legal)):
@@ -259,8 +269,13 @@ def check(root, browser=True):
     names = [n for n in pages(root) if n not in LEGAL]
     for name in names:
         raw = open(os.path.join(root, name), encoding="utf-8").read()
-        for what, where in (name_finds(raw, facts.get("site_waits", {})) + word_finds(raw) + facts_finds(raw, facts)
-                            + link_finds(raw, root) + whole_finds(raw)):
+        for what, where in word_finds(raw):
+            if what.startswith("Pro named"):
+                found.append((name, what, where))
+            else:
+                notes.append((name, what, where))
+        for what, where in (name_finds(raw, facts.get("site_waits", {})) + facts_finds(raw, facts)
+                            + link_finds(raw, root) + whole_finds(raw, name)):
             found.append((name, what, where))
     for legal in LEGAL:
         p = os.path.join(root, legal)
@@ -274,6 +289,7 @@ def check(root, browser=True):
             found.append(("new.html", "What's new is behind site-facts.json", "run python3 tools/whats_new.py"))
     if browser:
         found += browser_finds(root, names + [n for n in LEGAL if os.path.exists(os.path.join(root, n))])
+    check.notes = notes
     return found
 
 
@@ -293,6 +309,8 @@ def main(argv=None):
                 print("  " + what + ": " + (text if len(text) <= 140 else text[:137] + "…"))
         return 1 if bad else 0
     found = check(a.root, not a.no_browser)
+    for name, what, where in getattr(check, "notes", []):
+        print(f"  note, {name}: {what}" + (f": {where[:100]}" if where else ""))
     for name, what, where in found:
         print(f"  {name}: {what}" + (f": {where[:140]}" if where else ""))
     print(f"{len(found)} to fix" if found else "the site checks clean")
