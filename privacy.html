@@ -39,7 +39,7 @@
 <body>
   <p><a href="./">← Back to PeakSense</a></p>
   <h1>PEAKSENSE — Privacy Policy</h1>
-  <div class="updated">Last updated: November 30, 2026</div>
+  <div class="updated">Last updated: November 30, 2026 (Kick chat)</div>
 
   <p>This policy covers the PeakSense desktop app for Windows ("PeakSense", "the app") and the website peaksense.net. PeakSense is made by an independent developer ("we", "us"). Questions or complaints about privacy: <a href="mailto:support@peaksense.net">support@peaksense.net</a>.</p>
 
@@ -137,6 +137,7 @@
     <tr><td>Instagram (Meta)</td><td>You connect Instagram and post</td><td>Your sign-in, a request for your username and account type, the clip and its caption. Also a processing-status check, a check of your daily posting limit, and a request for the post's link.</td></tr>
     <tr><td>Facebook (Meta)</td><td>You connect Facebook and post to a Page</td><td>Your sign-in, a request for your name and the Pages you manage, the clip and its description. Also a processing-status check. Disconnecting sends a request that removes PeakSense's access.</td></tr>
     <tr><td>Kick</td><td>You paste a Kick VOD link</td><td>A download request for that video.</td></tr>
+    <tr id="kick-chat"><td>PeakSense relay: Kick chat</td><td>You type your Kick channel's name on the Chat tab to show its chat</td><td>Your Kick channel's name and a random key made on your PC. PeakSense's Kick app subscribes to that channel's public chat and events (messages, subs, gifts, Kicks, bans) with its own token: you don't sign in to Kick. Kick sends them to the relay, which keeps them at most an hour for your PC to collect, then deletes them. "Change channel" stops it; a channel nobody has asked for in two weeks is unsubscribed and forgotten.</td></tr>
     <tr><td>OBS Studio</td><td>You connect OBS</td><td>Commands to your own OBS (start or stop recording, add chapter markers, save the Replay Buffer, and settings changes you click "Fix" or "Turn on" for). This stays on your PC or home network.</td></tr>
     <tr><td>Discord or Slack</td><td>You add a webhook address</td><td>The notifications you turn on: stream and clip titles, links to your posts, status and error messages, and, for the weekly check (Mondays, can be turned off), your week's post count and, if you allowed Watch time, your channel's views and subscriber change for the week.</td></tr>
     <tr><td>The PeakSense Discord bot (runs on PeakSense's server)</td><td>You add the PeakSense bot to your Discord server</td><td>Your server's id and name, the channels, roles and message text you pick, your Twitch channel (so it can announce when you go live while your PC is off), when you're live and the stream's title and game, the titles and links of videos you post publicly, and alert text for your private channel. PeakSense's server keeps the settings, the go-live message it's updating and your last 10 announced posts; removing the bot in the app deletes them. Discord members' presses of its buttons and commands (their user id, roles and the command) are handled and not stored, apart from a short queue of Approve presses and moment marks for your app.</td></tr>
@@ -149,7 +150,7 @@
   <h2 id="live">5. Live sessions (OBS, Twitch and YouTube)</h2>
   <p>If you connect OBS, PeakSense watches your stream while you're live. It reads the recording OBS is writing on your PC, finds moments, and saves the recording to its local library when you stop.</p>
   <p>With Twitch connected, it also records the time of chat messages and events. This lets it find chat spikes and lets you mark moments with a chat command. That log, including viewers' usernames and message text, is stored only on your PC next to the recording. You can delete it with the recording.</p>
-  <p><strong>Your chat, shown by PeakSense.</strong> PeakSense can show your stream's chat on your stream (a source it adds to OBS), in its Chat tab and in a window you read over your game. It reads your own chat from Twitch and, while you're live on YouTube, from YouTube (on by default; turn it off on the Chat tab). These messages are kept only in PeakSense's memory while it runs, at most the last 500, and are never written to disk by the Chat tab and never sent anywhere else. The page OBS shows is served by PeakSense on your own PC.</p>
+  <p><strong>Your chat, shown by PeakSense.</strong> PeakSense can show your stream's chat on your stream (a source it adds to OBS), in its Chat tab and in a window you read over your game. It reads your own chat from Twitch, from YouTube while you're live there (on by default), and from Kick once you type your channel's name (through the relay: <a href="#kick-chat">section 4</a>). Each has a switch on the Chat tab. These messages are kept only in PeakSense's memory while it runs, at most the last 500, and are never written to disk by the Chat tab and never sent anywhere else. The page OBS shows is served by PeakSense on your own PC.</p>
   <p>Nothing from a live session is sent to us.</p>
 
   <h2 id="downloads">6. Downloads from platforms</h2>
