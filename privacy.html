@@ -39,7 +39,7 @@
 <body>
   <p><a href="./">← Back to PeakSense</a></p>
   <h1>PEAKSENSE — Privacy Policy</h1>
-  <div class="updated">Last updated: November 29, 2026</div>
+  <div class="updated">Last updated: November 30, 2026</div>
 
   <p>This policy covers the PeakSense desktop app for Windows ("PeakSense", "the app") and the website peaksense.net. PeakSense is made by an independent developer ("we", "us"). Questions or complaints about privacy: <a href="mailto:support@peaksense.net">support@peaksense.net</a>.</p>
 
@@ -78,6 +78,7 @@
     <li><strong>Sign-in tokens</strong> issued by the platforms you connect (Google/YouTube, Twitch, TikTok, Instagram, Facebook, including Facebook Page tokens) and, if you add them, a Hugging Face token and a Discord or Slack webhook address.</li>
     <li><strong>Data about your own channel:</strong> your uploads and live broadcasts (titles, descriptions, tags, durations, thumbnails, dates), your playlists, your channel's subscriber, view and video counts, and the view, like and comment counts of videos you posted through PeakSense.</li>
     <li><strong>YouTube watch-time data (only if you allow "Watch time"):</strong> for your own channel and videos: views, watch time, average view duration and percentage watched, how much of each part of a video is watched or rewatched, subscribers gained and lost, and the share of your views by age group, gender and country. These are totals and percentages for your whole audience; PeakSense never receives information about individual viewers.</li>
+    <li><strong>Your live chat (YouTube):</strong> while you're live on YouTube and PeakSense is showing your chat, the messages in your own stream's chat (each chatter's public display name and channel ID, the message text and time, whether they're a moderator or member), Super Chats and Super Stickers, and new or gifted memberships. See <a href="#live">section 5</a>.</li>
     <li><strong>Comments on your YouTube videos:</strong> the latest comments on your channel that haven't been answered yet (the commenter's public display name, the comment text, its time and like count), so you can answer them in PeakSense.</li>
     <li><strong>Live stream information (Twitch):</strong> whether you're live, your stream title and category, and events such as raids, subscriptions, bits, channel point redemptions and chat messages, including the chatting viewer's username and message text. See <a href="#live">section 5</a>.</li>
     <li><strong>OBS connection details:</strong> the address, port and WebSocket password of your OBS, and the file names of its recordings.</li>
@@ -145,9 +146,10 @@
   </table>
   </div>
 
-  <h2 id="live">5. Live sessions (OBS and Twitch)</h2>
+  <h2 id="live">5. Live sessions (OBS, Twitch and YouTube)</h2>
   <p>If you connect OBS, PeakSense watches your stream while you're live. It reads the recording OBS is writing on your PC, finds moments, and saves the recording to its local library when you stop.</p>
   <p>With Twitch connected, it also records the time of chat messages and events. This lets it find chat spikes and lets you mark moments with a chat command. That log, including viewers' usernames and message text, is stored only on your PC next to the recording. You can delete it with the recording.</p>
+  <p><strong>Your chat, shown by PeakSense.</strong> PeakSense can show your stream's chat on your stream (a source it adds to OBS), in its Chat tab and in a window you read over your game. It reads your own chat from Twitch and, while you're live on YouTube, from YouTube (on by default; turn it off on the Chat tab). These messages are kept only in PeakSense's memory while it runs, at most the last 500, and are never written to disk by the Chat tab and never sent anywhere else. The page OBS shows is served by PeakSense on your own PC.</p>
   <p>Nothing from a live session is sent to us.</p>
 
   <h2 id="downloads">6. Downloads from platforms</h2>
@@ -163,7 +165,7 @@
   <div class="table-wrap">
   <table>
     <tr><th>In PeakSense</th><th>Google permission</th><th>What it's used for</th></tr>
-    <tr><td>Connect YouTube</td><td><code>youtube.readonly</code>, <code>youtube.upload</code></td><td>Reading your channel's details, uploads, live broadcasts, playlists and statistics (to show your streams, match recordings to uploads, and show how your posts do), and uploading the videos you post, with their thumbnail and schedule.</td></tr>
+    <tr><td>Connect YouTube</td><td><code>youtube.readonly</code>, <code>youtube.upload</code></td><td>Reading your channel's details, uploads, live broadcasts, playlists and statistics (to show your streams, match recordings to uploads, and show how your posts do); reading your own live chat while you're live (to show it on your stream and in PeakSense's Chat tab; on by default, and you can turn it off on the Chat tab); and uploading the videos you post, with their thumbnail and schedule.</td></tr>
     <tr><td>Title &amp; playlist edits</td><td><code>youtube.force-ssl</code></td><td>Adding your posts to the playlist you pick (or, if you turn it on, to playlists by game or by rule), creating those playlists, adding caption tracks (a recap's captions, and caption translations if you turn them on), title tests (if you turn them on: PeakSense tries a second title and keeps the one that gets more views), adding the full stream's link to a new Short's description (on by default; Publish → Posting rules), posting a comment with that link (only if you turn it on), deleting a private upload PeakSense made ahead of its time when you take that post out of the queue (so it never goes public; uploads ahead of time happen only while this is allowed), and, for the comments on your videos, reading the ones nobody has answered yet and sending the replies you write. (YouTube lets an app read comments only with this permission.)</td></tr>
     <tr><td>Watch time</td><td><code>yt-analytics.readonly</code></td><td>Reading watch time, average view duration, percentage watched, the parts of your videos people rewatch most ("Most replayed" in Find moments), subscriber change, and your audience's age, gender and country shares, for Insights, recap length advice, the weekly check and media kits you make.</td></tr>
   </table>
@@ -174,7 +176,7 @@
   <ul>
     <li><strong>Accessed:</strong> the data listed in the table above, for your own channel only.</li>
     <li><strong>Used for:</strong> the features in the table above only.</li>
-    <li><strong>Stored:</strong> only on your PC, with sign-in tokens encrypted. Statistics are refreshed within 30 days or deleted; the hourly view readings for "best time to post" are deleted after 30 days; comments are read again every few hours while Title &amp; playlist edits is allowed, keeping only the latest unanswered ones; other channel data is refreshed while PeakSense runs. Sign-in tokens are kept until you disconnect.</li>
+    <li><strong>Stored:</strong> only on your PC, with sign-in tokens encrypted. Statistics are refreshed within 30 days or deleted; the hourly view readings for "best time to post" are deleted after 30 days; comments are read again every few hours while Title &amp; playlist edits is allowed, keeping only the latest unanswered ones; your live chat is kept only in memory while PeakSense runs (at most the last 500 messages) and never written to disk; other channel data is refreshed while PeakSense runs. Sign-in tokens are kept until you disconnect.</li>
     <li><strong>Shared:</strong> with no one. The only YouTube-related data that reaches our relay is your channel ID (to subscribe to YouTube's public new-video notifications) and the IDs of your newest public videos that YouTube sends it, kept up to 30 days. Notifications go only to the Discord or Slack webhook you set up, and media kits only to whoever you choose to send them to.</li>
     <li><strong>Deleted:</strong> disconnecting YouTube in PeakSense (Settings → Connections → YouTube → Disconnect) revokes PeakSense's access at Google and deletes, at once, what PeakSense got from YouTube: statistics, view readings, video and playlist lists, channel details, comments and watch-time reports. If you remove PeakSense's access in your Google Account instead, PeakSense deletes the same data 7 days after it finds its access removed, so you can sign in again first if you didn't mean to. Deleting PeakSense's data never deletes anything on YouTube: your videos, playlists, captions and comments there stay as they are.</li>
     <li><strong>Revoking access:</strong> disconnect YouTube in PeakSense, or remove PeakSense at Google's security settings page: <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener">https://security.google.com/settings/security/permissions</a>.</li>
