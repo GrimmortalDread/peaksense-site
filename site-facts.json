@@ -40,7 +40,8 @@
         "Switch the Twitch category when the game changes",
         "Your stream on YouTube polished after every stream",
         "A written recap after every stream",
-        "An audio version of every stream"
+        "An audio version of every stream",
+        "Your squad gets their clips on Discord after every stream"
       ]
     },
     {
@@ -89,7 +90,9 @@
         "Stickers placed on the moments automatically",
         "Captions in more languages on many clips at once",
         "Crop that follows the action, on every clip by itself",
-        "Stream music taken out of every clip by itself"
+        "Stream music taken out of every clip by itself",
+        "Dubbed versions of every clip in your own voice, by themselves or many at once",
+        "More than two chat looks (profiles) for your overlay and reading window"
       ]
     },
     {
