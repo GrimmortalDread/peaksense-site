@@ -39,14 +39,14 @@
 <body>
   <p><a href="./">← Back to PeakSense</a></p>
   <h1>PEAKSENSE — Privacy Policy</h1>
-  <div class="updated">Last updated: November 30, 2026 (Kick chat)</div>
+  <div class="updated">Last updated: December 4, 2026 (how your data is protected)</div>
 
   <p>This policy covers the PeakSense desktop app for Windows ("PeakSense", "the app") and the website peaksense.net. PeakSense is made by an independent developer ("we", "us"). Questions or complaints about privacy: <a href="mailto:support@peaksense.net">support@peaksense.net</a>.</p>
 
   <div class="summary">
     <strong>The short version</strong>
     <ul>
-      <li>PeakSense runs on your own PC. Your videos, recordings, transcripts, account tokens and settings stay on your computer. Sign-in tokens are stored encrypted.</li>
+      <li>PeakSense runs on your own PC. Your videos, recordings, transcripts, account tokens and settings stay on your computer. Sign-in tokens are stored encrypted, and everything PeakSense sends to YouTube and the other services travels over encrypted connections. See <a href="#security">How your data is protected</a>.</li>
       <li>PeakSense contacts a service (YouTube, Twitch, TikTok, Instagram, Facebook and the others listed below) only to do something you set up or asked for, such as signing in, finding your streams, or posting your clip.</li>
       <li><strong>PeakSense uses YouTube API Services.</strong> By using its YouTube features you agree to the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a>, and Google's handling of your data is described in the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>. See <a href="#youtube">section 7</a>.</li>
       <li>PeakSense never downloads videos from YouTube.</li>
@@ -58,7 +58,7 @@
   <nav class="toc" aria-label="Sections">
     <a href="#collect">1. What the app handles</a>
     <a href="#use">2. How it's used</a>
-    <a href="#store">3. Storage &amp; retention</a>
+    <a href="#store">3. Storage, security &amp; retention</a>
     <a href="#share">4. Services the app talks to</a>
     <a href="#live">5. Live sessions</a>
     <a href="#downloads">6. Downloads</a>
@@ -101,7 +101,7 @@
   </ul>
   <p>We don't use your data for advertising, profiling or training AI models, and we never see it: it stays on your PC.</p>
 
-  <h2 id="store">3. Where it's stored and how long it's kept</h2>
+  <h2 id="store">3. Where it's stored, how it's protected and how long it's kept</h2>
   <p>Everything is stored on your computer, not by us:</p>
   <ul>
     <li>PeakSense's data folders, <code>%LOCALAPPDATA%\PeakSense</code> and <code>%APPDATA%\PeakSense</code>: the app's database, settings, sign-in tokens, logs, and the browser storage of the app's own window, where it remembers view preferences such as layouts and folded sections;</li>
@@ -117,7 +117,18 @@
     <li><strong>Sign-in tokens</strong> are deleted and revoked with the platform when you disconnect that platform in PeakSense.</li>
     <li><strong>Everything else</strong> stays until you delete it or remove PeakSense's folders (see <a href="data-deletion.html">Data deletion</a>).</li>
   </ul>
-  <p><strong>Security:</strong> sign-in tokens, your OBS password and your licence key are stored encrypted with Windows' own data protection (DPAPI), which only your Windows account on your PC can unlock. The rest is protected by your Windows account, the same as your other files. Keep your PC and Windows account secure, and disconnect platforms you no longer use.</p>
+
+  <h3 id="security">How your data is protected</h3>
+  <p>PeakSense keeps your data on your PC, and we have no copy of it. There is no PeakSense account and no PeakSense server holding your videos, transcripts, sign-in tokens or YouTube data. Our servers hold only the few relay items listed in <a href="#share">section 4</a>, each with its own time limit.</p>
+  <p>Sign-in tokens for every platform you connect, Google's included, are encrypted before they're written to disk, and so are your OBS password and your licence key. PeakSense uses Windows' own data protection (DPAPI) for this, the same protection browsers use for saved passwords, so only your Windows account on your PC can decrypt them. A copy of PeakSense's folders, a backup, or another account on the same PC can't use them. The rest of PeakSense's data, YouTube data included, lives in PeakSense's folders inside your Windows user profile, which Windows lets only your account and the PC's administrators open. If you turn on Windows' drive encryption (BitLocker or Device encryption), all of it is encrypted on disk as well.</p>
+  <p>Everything PeakSense sends to Google and the other services in <a href="#share">section 4</a> goes over encrypted connections (HTTPS), straight from your PC to the service. You sign in to Google on Google's own page, and PeakSense never sees your password. The sign-in code comes back to PeakSense on your own PC, on an address no other computer can reach, and it's checked with PKCE, so only the copy of PeakSense that asked for it can exchange it for a token.</p>
+  <p>PeakSense's window talks to its own engine on your PC through an address only your PC can reach, and every request has to carry a secret made fresh each time PeakSense starts. Other programs on your PC and web pages in your browser can't read your data through it. Phone access, if you turn it on, works only over your own Tailscale network and asks for the password you set.</p>
+  <p>PeakSense asks Google for each permission separately, only when you choose the feature that needs it, and each feature uses the narrowest permission YouTube offers for it (<a href="#youtube">section 7</a>). It reads data for your own channel only, and it keeps no more than its features need: your live chat stays in memory and is never written to disk, comments waiting for a reply are trimmed to the latest unanswered ones, and statistics are refreshed or deleted within 30 days.</p>
+  <p>Sign-in tokens and secrets are taken out of PeakSense's log and out of the diagnostics file you can export, so sending us a log when you ask for help never sends a token.</p>
+  <p>Our relay accepts sign-in requests only over HTTPS. It keeps PeakSense's app secrets in Cloudflare's encrypted secret store, limits how often each address can call it, and stores and logs none of the sign-in requests it passes on. Only the developer can change the relay or reach what it keeps.</p>
+  <p>Nobody at PeakSense reads your YouTube data, because it isn't sent to us. We don't use Google user data for advertising, we don't sell it, we don't use it to train AI models, and we don't share it with anyone.</p>
+  <p>If we ever learn that someone reached data we hold without permission, we'll tell the people affected and the platforms concerned, Google included, without undue delay, and say what we're doing about it. If you think you've found a security problem in PeakSense, write to <a href="mailto:support@peaksense.net">support@peaksense.net</a>.</p>
+  <p>Your part: protect your Windows account with a password or Windows Hello, keep Windows up to date, and disconnect platforms you no longer use (Settings → Connections). Disconnecting YouTube revokes PeakSense's access at Google and deletes what PeakSense got from YouTube at once (<a href="#youtube">section 7</a>).</p>
 
   <h2 id="share">4. Services the app talks to</h2>
   <p>We don't sell, rent or share your data. PeakSense sends data from your PC to these services only when you use the related feature. Everything goes directly to the service, except TikTok, Twitch, Instagram and Facebook sign-in requests and the PeakSense relay items below. Each service handles what it receives under its own privacy policy.</p>
@@ -178,6 +189,7 @@
     <li><strong>Accessed:</strong> the data listed in the table above, for your own channel only.</li>
     <li><strong>Used for:</strong> the features in the table above only.</li>
     <li><strong>Stored:</strong> only on your PC, with sign-in tokens encrypted. Statistics are refreshed within 30 days or deleted; the hourly view readings for "best time to post" are deleted after 30 days; comments are read again every few hours while Title &amp; playlist edits is allowed, keeping only the latest unanswered ones; your live chat is kept only in memory while PeakSense runs (at most the last 500 messages) and never written to disk; other channel data is refreshed while PeakSense runs. Sign-in tokens are kept until you disconnect.</li>
+    <li><strong>Protected:</strong> your Google sign-in tokens are encrypted on your PC with Windows' data protection (DPAPI); every request to Google goes over HTTPS, straight from your PC; Google sign-in is checked with PKCE; tokens are taken out of logs and diagnostics; and no YouTube data reaches our servers apart from the IDs under Shared. See <a href="#security">How your data is protected</a>.</li>
     <li><strong>Shared:</strong> with no one. The only YouTube-related data that reaches our relay is your channel ID (to subscribe to YouTube's public new-video notifications) and the IDs of your newest public videos that YouTube sends it, kept up to 30 days. Notifications go only to the Discord or Slack webhook you set up, and media kits only to whoever you choose to send them to.</li>
     <li><strong>Deleted:</strong> disconnecting YouTube in PeakSense (Settings → Connections → YouTube → Disconnect) revokes PeakSense's access at Google and deletes, at once, what PeakSense got from YouTube: statistics, view readings, video and playlist lists, channel details, comments and watch-time reports. If you remove PeakSense's access in your Google Account instead, PeakSense deletes the same data 7 days after it finds its access removed, so you can sign in again first if you didn't mean to. Deleting PeakSense's data never deletes anything on YouTube: your videos, playlists, captions and comments there stay as they are.</li>
     <li><strong>Revoking access:</strong> disconnect YouTube in PeakSense, or remove PeakSense at Google's security settings page: <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener">https://security.google.com/settings/security/permissions</a>.</li>
