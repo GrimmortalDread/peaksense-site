@@ -222,28 +222,36 @@ def beta_page(d, frame):
 <section aria-labelledby="betaJoinTitle">
   <div class="wrap">
     <div class="section-head"><h2 id="betaJoinTitle">Joining</h2></div>
-    <p>The first time it opens, PeakSense asks you to join the beta. Joining means agreeing to its problem reports. When something goes wrong, or PeakSense closes unexpectedly, the beta sends PeakSense a report: the error, your PC's parts and PeakSense's recent log, with your name, file paths and anything from your accounts taken out. A report never holds your videos, clips, chat, passwords or sign-ins, or anything that came from YouTube.</p>
-    <p>That's part of the beta, so there's no switch for it inside. The way out is <b>Leave the beta</b>, in Settings &rarr; Plan &amp; help, and the regular version asks before it sends anything. If you'd rather not join, the first screen's <b>Not now</b> closes PeakSense.</p>
-    <p>Settings &rarr; Plan &amp; help &rarr; <b>What PeakSense has sent</b> lists everything that went from your PC, and <b>Ask to delete what I sent</b> deletes it. The <a href="privacy.html#beta">privacy policy</a> says where it goes and how long it's kept.</p>
+    <div class="dl-text">
+      <p>The first time it opens, PeakSense asks you to join the beta. Joining means agreeing to its problem reports. When something goes wrong, or PeakSense closes unexpectedly, the beta sends PeakSense a report: the error, your PC's parts and PeakSense's recent log, with your name, file paths and anything from your accounts taken out. A report never holds your videos, clips, chat, passwords or sign-ins, or anything that came from YouTube.</p>
+      <p>That's part of the beta, so there's no switch for it inside. The way out is <b>Leave the beta</b>, in Settings &rarr; Plan &amp; help, and the regular version asks before it sends anything. If you'd rather not join, the first screen's <b>Not now</b> closes PeakSense.</p>
+      <p>Settings &rarr; Plan &amp; help &rarr; <b>What PeakSense has sent</b> lists everything that went from your PC, and <b>Ask to delete what I sent</b> deletes it. The <a href="privacy.html#beta">privacy policy</a> says where it goes and how long it's kept.</p>
+    </div>
   </div>
 </section>
 <section aria-labelledby="betaFeedbackTitle">
   <div class="wrap">
     <div class="section-head"><h2 id="betaFeedbackTitle">Sending feedback</h2></div>
-    <p><b>Send feedback</b> is in Settings &rarr; Plan &amp; help. Say how it went and what happened, and add a picture if it helps; the same report goes with it. On Home, Things to try lists what to try first, and <b>This didn't work</b> under each row opens Send feedback about that one. Your Discord name goes with it only if you'd like an answer.</p>
-    <p>A short survey shows on Home after your first clips and another after a week, and one asks why when you leave the beta. You can skip each of them.</p>
+    <div class="dl-text">
+      <p><b>Send feedback</b> is in Settings &rarr; Plan &amp; help. Say how it went and what happened, and add a picture if it helps; the same report goes with it. On Home, Things to try lists what to try first, and <b>This didn't work</b> under each row opens Send feedback about that one. Your Discord name goes with it only if you'd like an answer.</p>
+      <p>A short survey shows on Home after your first clips and another after a week, and one asks why when you leave the beta. You can skip each of them.</p>
+    </div>
   </div>
 </section>
 <section aria-labelledby="betaPcTitle">
   <div class="wrap">
     <div class="section-head"><h2 id="betaPcTitle">What your PC needs</h2></div>
-    <p>{PC_NEEDS}</p>
+    <div class="dl-text">
+      <p>{PC_NEEDS}</p>
+    </div>
   </div>
 </section>
 <section data-pro aria-labelledby="betaProTitle">
   <div class="wrap">
     <div class="section-head"><h2 id="betaProTitle">Pro in the beta</h2></div>
-    <p>Your first week is the Free app. From day 8, PeakSense Pro is on for you while the beta runs. Use PeakSense on 7 days and answer the week's survey, and the owner can give you Pro to keep. Leaving the beta before then ends its Pro.</p>
+    <div class="dl-text">
+      <p>Your first week is the Free app. From day 8, PeakSense Pro is on for you while the beta runs. Use PeakSense on 7 days and answer the week's survey, and the owner can give you Pro to keep. Leaving the beta before then ends its Pro.</p>
+    </div>
   </div>
 </section>
 </main>'''
