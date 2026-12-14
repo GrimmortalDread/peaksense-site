@@ -423,7 +423,10 @@ footer .legal { grid-column: 1 / -1; border-top: 1px solid var(--border); paddin
 .dl-cta { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; }
 .hero-actions:has(.dl-cta) { align-items: flex-start; }
 .dl-meta { font-size: 13px; color: var(--muted); }
+.notify .dl-cta { justify-self: start; align-items: flex-start; }
 .steps { display: grid; gap: 12px; padding-left: 1.3em; max-width: 720px; margin: 0; }
+/* The beta's page: a section's paragraphs, with a gap between them and a width that reads */
+.dl-text { display: grid; gap: 12px; max-width: 720px; }
 
 /* Features: each part of the app by its name, where it happens in the stream (tools/facts.py fills them) */
 .parts-list { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 14px 28px; margin: 0 0 8px; max-width: 980px; }
