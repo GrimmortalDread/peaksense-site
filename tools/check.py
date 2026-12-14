@@ -39,7 +39,8 @@ And, as the site grows (PeakSense GAMEPLAN 12.38, WB10):
 - no part the app hides (site-facts.json parts_wait: Reddit until Reddit
   approves) and no chat platform chat doesn't read from (chat_platforms);
 - the lists filled from site-facts.json are current (tools/facts.py), and every
-  free part has its line on the site;
+  free part has its line on the site, its name in Features' section for when it
+  happens, and its app tab among Home's What's in it tabs;
 - every page is in sitemap.xml;
 - in the browser: every page at 390 px with nothing scrolling sideways, and
   every picture loads (one waiting for its retake, data-shot-img, is a note).
@@ -47,6 +48,7 @@ And, as the site grows (PeakSense GAMEPLAN 12.38, WB10):
 It prints each find with where it is, and exits 1 when there is one.
 """
 import argparse
+import html
 import json
 import os
 import re
@@ -228,14 +230,37 @@ def line_finds(raw, name):
 
 def pro_part_finds(raw, f):
     """A part the facts file marks Pro is named only in a Pro section: on the Free and Pro page, or in a
-    section marked data-pro (Home's What's free, Features' With Pro)."""
+    section marked data-pro (Home's What's free, Features' With Pro). A name the free parts use
+    themselves ("Written recap", "Recap", "Dubbed clips") is free there, so it isn't one."""
     title = re.search(r"<title>([^<]*)</title>", raw)
     if title and "free and pro" in title.group(1).lower():
         return []
     rest = re.sub(r"<section\b[^>]*\sdata-pro\b[^>]*>.*?</section>", "", raw, flags=re.S)
     text = (text_of(rest) + " " + " ".join(re.findall(r'<meta [^>]*content="([^"]*)"', rest))).lower()
+    free = site_facts.free_words(f)
     return [("a Pro part named outside a Pro section", name) for name in site_facts.pro_adds(f)
-            if name.lower() in text]
+            if not re.search(r"\b" + re.escape(name.lower()) + r"\b", free)
+            and re.search(r"\b" + re.escape(name.lower()) + r"\b", text)]
+
+
+def parts_finds(root, f):
+    """Every free part where site-facts.json puts it: its name on Features (in the section for when it
+    happens, which tools/facts.py fills), and its app tab among Home's What's in it tabs."""
+    out = []
+    feat, home = os.path.join(root, "features.html"), os.path.join(root, "index.html")
+    feat = open(feat, encoding="utf-8").read() if os.path.exists(feat) else ""
+    home = open(home, encoding="utf-8").read() if os.path.exists(home) else ""
+    tabs = set(re.findall(r'<article class="part" data-name="([^"]+)"', home))
+    for p in site_facts.free_parts(f):
+        sect = {v: k for k, v in site_facts.WHEN.items()}.get(p.get("when"))
+        where = re.search(r"<!-- facts:%s -->(.*?)<!-- /facts:%s -->" % (sect, sect), feat, re.S) if sect else None
+        if not where or ">" + html.escape(p["name"], quote=False) + "<" not in where.group(1):
+            out.append(("features.html", "a free part not in its section (" + str(p.get("when")) + ")", p["name"]))
+        for page in p.get("pages", []):
+            m = re.match(r"Home: What's in it, (.+)", page)
+            if m and m.group(1) not in tabs:
+                out.append(("index.html", "no What's in it tab for a part", m.group(1) + ": " + p["name"]))
+    return list(dict.fromkeys(out))
 
 
 def sitemap_finds(root, names):
@@ -366,6 +391,7 @@ def check(root, browser=True):
         r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "whats_new.py"), "--check"], capture_output=True, text=True)
         if r.returncode:
             found.append(("new.html", "What's new is behind site-facts.json", "run python3 tools/whats_new.py"))
+    found += parts_finds(root, facts)
     found += sitemap_finds(root, names + [n for n in LEGAL if os.path.exists(os.path.join(root, n))])
     man = os.path.join(root, "site.webmanifest")
     if os.path.exists(man) and json.load(open(man, encoding="utf-8")).get("description") != site_facts.LINE:

@@ -25,7 +25,7 @@ The blocks:
 What the site writes itself, once, is here: LINE (the owner's line for what
 PeakSense is, Dec 14), each part's line on the site (SAY: the app's own sentence
 is often a label or says "here"), and FREE_MORE (what the free list says that the
-app's list doesn't yet). A part the app gains with no line in SAY stops the check:
+app's list doesn't: since Dec 14 the app's list has a line for each free tab). A part the app gains with no line in SAY stops the check:
 write its line here by PeakSense's docs/site/README.md "How it is written".
 """
 import html
@@ -82,17 +82,13 @@ SAY = {
 # list doesn't say yet. {chat} as above; {post} is the platforms the site names
 # for posting (site_platforms).
 FREE_MORE = [
-    "Going live from one button that starts your game, OBS and the stream, and Rehearse to try the run first",
-    "Your title, category and tags sent to Twitch, YouTube and Kick at once",
-    "The check before you go live, OBS set up for your PC, and warnings while you're live",
-    "Chat from {chat} on your stream and in a see-through window over your game",
-    "Every game on this PC in one list, from Steam, Epic Games and the other stores",
+    "Rehearse, to try the whole run with nobody watching, and warnings while you're live",
     "How each stream went on every platform, with the voices on it told apart",
     "A written recap, an audio version and YouTube chapters for any stream",
     "Your own voice for dubbed clips and narration, made and kept on this PC",
     "Editing video files from your PC",
     "Posting to {post}",
-    "Your logo, stream pack, channel art, intro and outro",
+    "An intro and outro for your stream",
     "The phone page and the OBS dock",
 ]
 
@@ -132,6 +128,17 @@ def pro_adds(f):
     return out
 
 
+def pro_says(f):
+    """Each Pro feature's sentence in the app (its Pro tab's), by its name."""
+    return {n: t for g in f.get("groups", []) for n, t in zip(g.get("features", []), g.get("features_say", []))}
+
+
+def free_words(f):
+    """What the free parts are called and say on the site: a phrase in here is free, not a Pro claim
+    (since Dec 14 the app's Pro names are short, so "Written recap" is both)."""
+    return " ".join(p["name"] + " " + fill(SAY.get(p["id"], ""), f) for p in free_parts(f)).lower()
+
+
 def block(name, f, indent):
     pad = " " * indent
     if name == "free-list":
@@ -150,7 +157,9 @@ def block(name, f, indent):
                        for p in free_parts(f, WHEN[name]) if p["id"] in SAY)
         return f'{pad}<dl class="parts-list">\n{rows}{pad}</dl>\n'
     if name == "parts-pro":
-        lis = "".join(f"{pad}  <li>{e(x)}</li>\n" for x in pro_adds(f))
+        say = pro_says(f)
+        lis = "".join(f"{pad}  <li><strong>{e(x)}.</strong> {e(say[x])}</li>\n" if say.get(x) else f"{pad}  <li>{e(x)}</li>\n"
+                      for x in pro_adds(f))
         return f'{pad}<ul class="pro-adds">\n{lis}{pad}</ul>\n'
     raise KeyError(name)
 
