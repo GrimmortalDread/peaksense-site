@@ -41,7 +41,9 @@
         "Your stream on YouTube polished after every stream",
         "A written recap after every stream",
         "An audio version of every stream",
-        "Your squad gets their clips on Discord after every stream"
+        "Your squad gets their clips on Discord after every stream",
+        "A montage of each teammate's moments after every stream",
+        "OBS's fixes and step ups made by themselves after every stream"
       ]
     },
     {
@@ -57,7 +59,8 @@
         "Thumbnail A/B tests on long videos",
         "Series & playlists on YouTube",
         "Post big moments automatically while live",
-        "Keep Twitch's schedule and Discord's events in step"
+        "Keep Twitch's schedule and Discord's events in step",
+        "Your creator codes, itch.io affiliate links and Sub free with Prime under every post"
       ]
     },
     {
@@ -179,5 +182,509 @@
         "Storage counts every place PeakSense keeps files."
       ]
     }
+  ],
+  "parts": [
+    {
+      "id": "launch_and_go_live",
+      "name": "Launch and go live",
+      "says": "A countdown shows over your game, bottom left, where only you see it.",
+      "tab": "Games",
+      "when": "Before you go live",
+      "free": true,
+      "pro": [],
+      "pages": [
+        "Home: What's in it, Games",
+        "Features: Before you go live",
+        "Job page (WB7): going live with one button"
+      ]
+    },
+    {
+      "id": "rehearse",
+      "name": "Rehearse",
+      "says": "The same run as Launch and go live, with OBS recording instead of streaming: nobody sees it",
+      "tab": "Games",
+      "when": "Before you go live",
+      "free": true,
+      "pro": [],
+      "pages": [
+        "Home: What's in it, Games",
+        "Features: Before you go live",
+        "Job page (WB7): going live with one button"
+      ]
+    },
+    {
+      "id": "stream_info",
+      "name": "Stream info",
+      "says": "Your title, game, tags and go-live words, kept for each game: pick the game and its last ones come back. Update sends them to Twitch, YouTube and Kick.",
+      "tab": "Live",
+      "when": "Before you go live",
+      "free": true,
+      "pro": [
+        "Switch the Twitch category when the game changes"
+      ],
+      "pages": [
+        "Home: What's in it, Live",
+        "Features: Before you go live",
+        "Job page (WB7): going live with one button"
+      ]
+    },
+    {
+      "id": "title_template",
+      "name": "Title template",
+      "says": "your words and fill-ins; each fill-in writes its own words",
+      "tab": "Live",
+      "when": "Before you go live",
+      "free": true,
+      "pro": [],
+      "pages": [
+        "Home: What's in it, Live",
+        "Features: Before you go live",
+        "Job page (WB7): going live with one button"
+      ]
+    },
+    {
+      "id": "check_obs",
+      "name": "Check OBS for this PC",
+      "says": "OBS for this PC: play a game for a minute while PeakSense measures, then it sets OBS to what this PC and your connection can carry. Nothing changes while you’re live.",
+      "tab": "Live",
+      "when": "Before you go live",
+      "free": true,
+      "pro": [
+        "OBS's fixes and step ups made by themselves after every stream"
+      ],
+      "pages": [
+        "Home: What's in it, Live",
+        "Features: Before you go live",
+        "Compare: settings for OBS",
+        "Job page (WB7): OBS set up for your PC"
+      ]
+    },
+    {
+      "id": "camera_zoom",
+      "name": "Save zoom, pan and tilt",
+      "says": "set its zoom, pan and tilt in its own app, then save them here. PeakSense sets them again at every start and Go live.",
+      "tab": "Live",
+      "when": "Before you go live",
+      "free": true,
+      "pro": [],
+      "pages": [
+        "Home: What's in it, Live",
+        "Features: Before you go live"
+      ]
+    },
+    {
+      "id": "line_up_camera",
+      "name": "Line up my camera",
+      "says": "PeakSense lines your camera up to it at every Go live, or when you press Line up my camera.",
+      "tab": "Live",
+      "when": "Before you go live",
+      "free": true,
+      "pro": [],
+      "pages": [
+        "Home: What's in it, Live",
+        "Features: Before you go live"
+      ]
+    },
+    {
+      "id": "schedule_out",
+      "name": "Send this week’s schedule",
+      "says": null,
+      "tab": "Live",
+      "when": "Before you go live",
+      "free": true,
+      "pro": [
+        "Keep Twitch's schedule and Discord's events in step"
+      ],
+      "pages": [
+        "Home: What's in it, Live",
+        "Features: Before you go live",
+        "Compare: a scheduler"
+      ]
+    },
+    {
+      "id": "my_games",
+      "name": "My games",
+      "says": "The games on this PC and in your streams. Launch starts a game through its store.",
+      "tab": "Games",
+      "when": "Before you go live",
+      "free": true,
+      "pro": [],
+      "pages": [
+        "Home: What's in it, Games",
+        "Features: Before you go live",
+        "Job page (WB7): going live with one button"
+      ]
+    },
+    {
+      "id": "scan_games",
+      "name": "Scan again",
+      "says": "Tick the ones to add to My games",
+      "tab": "Games",
+      "when": "Before you go live",
+      "free": true,
+      "pro": [],
+      "pages": [
+        "Home: What's in it, Games",
+        "Features: Before you go live"
+      ]
+    },
+    {
+      "id": "steam_owned",
+      "name": "Sign in through Steam",
+      "says": "Shows the Steam games you own but haven’t installed on Games, ready to install.",
+      "tab": "Games",
+      "when": "Before you go live",
+      "free": true,
+      "pro": [],
+      "pages": [
+        "Home: What's in it, Games",
+        "Features: Before you go live"
+      ]
+    },
+    {
+      "id": "game_uninstall",
+      "name": "Uninstall in Steam",
+      "says": "Steam asks before it uninstalls",
+      "tab": "Games",
+      "when": "Before you go live",
+      "free": true,
+      "pro": [],
+      "pages": [
+        "Home: What's in it, Games",
+        "Features: Before you go live"
+      ]
+    },
+    {
+      "id": "game_update",
+      "name": "Update in Steam",
+      "says": null,
+      "tab": "Games",
+      "when": "Before you go live",
+      "free": true,
+      "pro": [],
+      "pages": [
+        "Home: What's in it, Games",
+        "Features: Before you go live"
+      ]
+    },
+    {
+      "id": "console_go_live",
+      "name": "Go live with it",
+      "says": "I play it on a console",
+      "tab": "Games",
+      "when": "Before you go live",
+      "free": true,
+      "pro": [],
+      "pages": [
+        "Home: What's in it, Games",
+        "Features: Before you go live",
+        "Job page (WB7): going live with one button"
+      ]
+    },
+    {
+      "id": "run_of_show",
+      "name": "Run of show",
+      "says": "Switches OBS’s scene for you: Starting soon, the intro, your game’s scene, and the Ending scene at End. The stream never ends by itself.",
+      "tab": "Live",
+      "when": "While you're live",
+      "free": true,
+      "pro": [],
+      "pages": [
+        "Home: What's in it, Live",
+        "Features: While you're live",
+        "Compare: overlays and alerts",
+        "Job page (WB7): going live with one button"
+      ]
+    },
+    {
+      "id": "auto_quality",
+      "name": "Auto quality",
+      "says": "Lighten OBS: pick sources and filters your stream can do without (a second camera, a blur, a browser source), and a key hides them while OBS struggles.",
+      "tab": "Live",
+      "when": "While you're live",
+      "free": true,
+      "pro": [],
+      "pages": [
+        "Home: What's in it, Live",
+        "Features: While you're live",
+        "Compare: settings for OBS",
+        "Job page (WB7): OBS set up for your PC"
+      ]
+    },
+    {
+      "id": "live_warnings",
+      "name": "Warnings while you’re live",
+      "says": "A small warning in your screen’s corner for a few seconds, never taking the game’s focus, and an alert sound, heard even in full-screen games.",
+      "tab": "Live",
+      "when": "While you're live",
+      "free": true,
+      "pro": [],
+      "pages": [
+        "Home: What's in it, Live",
+        "Features: While you're live"
+      ]
+    },
+    {
+      "id": "chat_overlay",
+      "name": "Add to OBS",
+      "says": "Your viewers see chat as a source in OBS. PeakSense adds it once; after that, a change here shows on stream at once.",
+      "tab": "Chat",
+      "when": "While you're live",
+      "free": true,
+      "pro": [
+        "More than two chat looks (profiles) for your overlay and reading window"
+      ],
+      "pages": [
+        "Home: What's in it, Chat",
+        "Features: While you're live",
+        "Compare: chat on screen",
+        "Job page (WB7): every platform's chat in one window over your game"
+      ]
+    },
+    {
+      "id": "reading_window",
+      "name": "Open reading window",
+      "says": "Your chat in a see-through window over your game, for when you stream on one screen.",
+      "tab": "Chat",
+      "when": "While you're live",
+      "free": true,
+      "pro": [
+        "More than two chat looks (profiles) for your overlay and reading window"
+      ],
+      "pages": [
+        "Home: What's in it, Chat",
+        "Features: While you're live",
+        "Compare: chat on screen",
+        "Job page (WB7): every platform's chat in one window over your game"
+      ]
+    },
+    {
+      "id": "how_the_stream_went",
+      "name": "How the stream went",
+      "says": "Streams PeakSense watches live show here: their viewers, chat and followers on every platform.",
+      "tab": "Streams",
+      "when": "After you end it",
+      "free": true,
+      "pro": [
+        "Advanced analytics"
+      ],
+      "pages": [
+        "Home: What's in it, Streams",
+        "Features: After you end it"
+      ]
+    },
+    {
+      "id": "teammates_voices",
+      "name": "Identify speakers",
+      "says": "With Identify speakers on, PeakSense tells the voices on a stream apart. Give them names and your clips, their descriptions and the AI use them.",
+      "tab": "Streams",
+      "when": "After you end it",
+      "free": true,
+      "pro": [],
+      "pages": [
+        "Home: What's in it, Streams",
+        "Features: After you end it",
+        "Compare: clips",
+        "Job page (WB7): clips from your Twitch, YouTube or Kick stream"
+      ]
+    },
+    {
+      "id": "squad_clips",
+      "name": "Your squad",
+      "says": "Your squad’s clips go when you press Send.",
+      "tab": "Streams",
+      "when": "After you end it",
+      "free": true,
+      "pro": [
+        "Your squad gets their clips on Discord after every stream",
+        "A montage of each teammate's moments after every stream"
+      ],
+      "pages": [
+        "Home: What's in it, Streams",
+        "Features: After you end it"
+      ]
+    },
+    {
+      "id": "squad_view",
+      "name": "Squad view",
+      "says": "Pick the recording your teammate gave you of this session: it’s lined up by the sound you share.",
+      "tab": "Editor",
+      "when": "After you end it",
+      "free": true,
+      "pro": [],
+      "pages": [
+        "Home: What's in it, Editor",
+        "Features: After you end it",
+        "Compare: an editor"
+      ]
+    },
+    {
+      "id": "squad_recap",
+      "name": "A squad recap",
+      "says": null,
+      "tab": "Streams",
+      "when": "After you end it",
+      "free": false,
+      "pro": [
+        "Long-form stream recap with chapters"
+      ],
+      "pages": [
+        "Free and Pro",
+        "Features: With Pro"
+      ]
+    },
+    {
+      "id": "best_of",
+      "name": "Make a best-of",
+      "says": "The ticked streams' best moments as one video: a recap or a montage, in stream order or the strongest first",
+      "tab": "Streams",
+      "when": "After you end it",
+      "free": true,
+      "pro": [
+        "Long-form stream recap with chapters"
+      ],
+      "pages": [
+        "Home: What's in it, Streams",
+        "Features: After you end it"
+      ]
+    },
+    {
+      "id": "your_voice",
+      "name": "Your voice",
+      "says": "A copy of your own voice for dubbed clips and narration, made and kept on this PC.",
+      "tab": "Editor",
+      "when": "After you end it",
+      "free": true,
+      "pro": [],
+      "pages": [
+        "Home: What's in it, Editor",
+        "Features: After you end it"
+      ]
+    },
+    {
+      "id": "dubbing",
+      "name": "Dub the voice too",
+      "says": "PeakSense makes speech in your voice for dubbed clips and narration. The sample and everything spoken with it stay on this PC, and Remove deletes them. Only use your own voice.",
+      "tab": "Editor",
+      "when": "After you end it",
+      "free": true,
+      "pro": [
+        "Dubbed versions of every clip in your own voice, by themselves or many at once"
+      ],
+      "pages": [
+        "Home: What's in it, Editor",
+        "Features: After you end it"
+      ]
+    },
+    {
+      "id": "narrator",
+      "name": "Narrator",
+      "says": "The narrator says it the new way. Play from it to hear it.",
+      "tab": "Editor",
+      "when": "After you end it",
+      "free": true,
+      "pro": [],
+      "pages": [
+        "Home: What's in it, Editor",
+        "Features: After you end it"
+      ]
+    },
+    {
+      "id": "stream_polish",
+      "name": "Your stream on YouTube or Twitch",
+      "says": "Chapters, a title, a description and a thumbnail for each stream, ready for one OK.",
+      "tab": "Streams",
+      "when": "After you end it",
+      "free": true,
+      "pro": [
+        "Your stream on YouTube polished after every stream"
+      ],
+      "pages": [
+        "Home: What's in it, Streams",
+        "Features: After you end it"
+      ]
+    },
+    {
+      "id": "written_recap",
+      "name": "Written recap",
+      "says": "A few sentences on each stream and its best moment, ready to post to Discord.",
+      "tab": "Streams",
+      "when": "After you end it",
+      "free": true,
+      "pro": [
+        "A written recap after every stream"
+      ],
+      "pages": [
+        "Home: What's in it, Streams",
+        "Features: After you end it"
+      ]
+    },
+    {
+      "id": "audio_version",
+      "name": "Audio version",
+      "says": "Each stream's talk as an audio file with chapters, ready for a podcast app.",
+      "tab": "Streams",
+      "when": "After you end it",
+      "free": true,
+      "pro": [
+        "An audio version of every stream"
+      ],
+      "pages": [
+        "Home: What's in it, Streams",
+        "Features: After you end it"
+      ]
+    },
+    {
+      "id": "sponsored",
+      "name": "Sponsored",
+      "says": "A brand paid for it: YouTube says paid promotion, TikTok says paid partnership",
+      "tab": "Publish",
+      "when": "After you end it",
+      "free": true,
+      "pro": [],
+      "pages": [
+        "Home: What's in it, Publish",
+        "Features: After you end it",
+        "Job page (WB7): a week of Shorts and TikToks queued"
+      ]
+    },
+    {
+      "id": "creator_codes",
+      "name": "Your creator codes, itch.io affiliate links and Sub free with Prime under every post",
+      "says": "Under YouTube posts, with its disclosure, for games without a code. Never on TikTok.",
+      "tab": "Games",
+      "when": "After you end it",
+      "free": false,
+      "pro": [
+        "Your creator codes, itch.io affiliate links and Sub free with Prime under every post"
+      ],
+      "pages": [
+        "Free and Pro",
+        "Features: With Pro"
+      ]
+    },
+    {
+      "id": "thumb_testing",
+      "name": "Thumbnail A/B tests on long videos",
+      "says": "A long video's two thumbnails take turns on YouTube, and the one more people watch stays.",
+      "tab": "Publish",
+      "when": "After you end it",
+      "free": false,
+      "pro": [
+        "Thumbnail A/B tests on long videos"
+      ],
+      "pages": [
+        "Free and Pro",
+        "Features: With Pro"
+      ]
+    }
+  ],
+  "parts_wait": {
+    "Reddit": "hidden in the app until Reddit approves PeakSense's use of its API (the Worker's reddit_ready)"
+  },
+  "chat_platforms": [
+    "Twitch",
+    "YouTube",
+    "Kick"
   ]
 }

@@ -29,6 +29,21 @@ law's, and the platforms' reviews read them as they are):
 - privacy.html, terms.html and data-deletion.html are still at their
   addresses (the platforms' reviews point at them).
 
+And, as the site grows (PeakSense GAMEPLAN 12.38, WB10):
+- the one line (tools/facts.py LINE, the owner's, Dec 14) on every page: its
+  description and its footer, Home's title, site.webmanifest and og.png's words
+  (brand/og.svg);
+- a part the facts file marks Pro (one only Pro has, or what Pro adds to a free
+  one) is named only in a Pro section: the Free and Pro page, or a section marked
+  data-pro (Home's What's free, Features' With Pro);
+- no part the app hides (site-facts.json parts_wait: Reddit until Reddit
+  approves) and no chat platform chat doesn't read from (chat_platforms);
+- the lists filled from site-facts.json are current (tools/facts.py), and every
+  free part has its line on the site;
+- every page is in sitemap.xml;
+- in the browser: every page at 390 px with nothing scrolling sideways, and
+  every picture loads (one waiting for its retake, data-shot-img, is a note).
+
 It prints each find with where it is, and exits 1 when there is one.
 """
 import argparse
@@ -39,6 +54,8 @@ import sys
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import facts as site_facts  # noqa: E402  (the line, and the lists filled from site-facts.json)
 LEGAL = ("privacy.html", "terms.html", "data-deletion.html")
 HIDDEN = ("Instagram", "Facebook", "Threads")
 PUFF = [(r"\bviral\b", "“viral”"), (r"\binstantly\b", "“instantly”"),
@@ -164,9 +181,18 @@ def facts_finds(raw, facts):
     return out
 
 
-def name_finds(raw, waiting):
+def name_finds(raw, waiting, hidden_parts=(), chat=None):
     out = []
     text = text_of(raw) + " " + " ".join(re.findall(r'<meta [^>]*content="([^"]*)"', raw)) + " " + " ".join(re.findall(r'alt="([^"]*)"', raw))
+    for name in hidden_parts:          # (a part the app hides: site-facts.json parts_wait)
+        if re.search(r"\b" + re.escape(name) + r"\b", text):
+            out.append(("a part the app hides", name))
+    if chat:          # (chat reads from chat_platforms only: no other platform's chat is named)
+        for sentence in (s for _, t, *_ in blocks_of(raw) for s in re.split(r"(?<=[.!?])\s+", t)):
+            if re.search(r"\bchat\b", sentence, re.I):
+                for name in ("TikTok", "Facebook", "Instagram", "Kick", "YouTube", "Twitch"):
+                    if name not in chat and re.search(r"\b" + name + r"\b", sentence):
+                        out.append(("a chat platform chat doesn't read from (" + ", ".join(chat) + ")", sentence[:100]))
     for name in HIDDEN:
         if re.search(r"\b" + name + r"\b", text):
             out.append(("a hidden platform", name))
@@ -182,6 +208,40 @@ def name_finds(raw, waiting):
         if m:
             out.append((what, m.group(0)))
     return out
+
+
+def line_finds(raw, name):
+    """The one line in the page's description and its footer, and in Home's title."""
+    out, line = [], site_facts.LINE.lower()
+    desc = re.search(r'<meta name="description" content="([^"]*)"', raw)
+    if not desc or line not in desc.group(1).replace("&#x27;", "'").lower():
+        out.append(("the description without the one line", site_facts.LINE))
+    foot = raw[raw.find("<footer"):raw.find("</footer>")]
+    if "<footer" not in raw or line not in text_of(foot).lower():
+        out.append(("the footer without the one line", site_facts.LINE))
+    if name == "index.html":
+        title = re.search(r"<title>([^<]*)</title>", raw)
+        if not title or line not in title.group(1).lower():
+            out.append(("Home's title without the one line", site_facts.LINE))
+    return out
+
+
+def pro_part_finds(raw, f):
+    """A part the facts file marks Pro is named only in a Pro section: on the Free and Pro page, or in a
+    section marked data-pro (Home's What's free, Features' With Pro)."""
+    title = re.search(r"<title>([^<]*)</title>", raw)
+    if title and "free and pro" in title.group(1).lower():
+        return []
+    rest = re.sub(r"<section\b[^>]*\sdata-pro\b[^>]*>.*?</section>", "", raw, flags=re.S)
+    text = (text_of(rest) + " " + " ".join(re.findall(r'<meta [^>]*content="([^"]*)"', rest))).lower()
+    return [("a Pro part named outside a Pro section", name) for name in site_facts.pro_adds(f)
+            if name.lower() in text]
+
+
+def sitemap_finds(root, names):
+    p = os.path.join(root, "sitemap.xml")
+    listed = set(re.findall(r"<loc>https://peaksense\.net/([^<]*)</loc>", open(p, encoding="utf-8").read())) if os.path.exists(p) else set()
+    return [(n, "not in sitemap.xml", "") for n in names if ("" if n == "index.html" else n) not in listed and n != "404.html"]
 
 
 def shown(raw):
@@ -226,11 +286,19 @@ def whole_finds(raw, name=""):
     return out
 
 
-def browser_finds(root, names):
+PICTURES = """(async () => {
+  const imgs = [...document.images];
+  imgs.forEach(i => { i.loading = 'eager'; });
+  await Promise.all(imgs.map(i => i.complete ? null : new Promise(r => { i.onload = i.onerror = r; setTimeout(r, 4000); })));
+  return imgs.filter(i => !i.naturalWidth && !i.closest('[hidden]')).map(i => [i.getAttribute('src'), i.hasAttribute('data-shot-img')]);
+})()"""
+
+
+def browser_finds(root, names, notes=None):
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
-        print("  (no Playwright: the phone-width check is skipped)")
+        print("  (no Playwright: the phone-width and picture checks are skipped)")
         return []
     import functools
     import http.server
@@ -254,6 +322,12 @@ def browser_finds(root, names):
                 wide = pg.evaluate("document.documentElement.scrollWidth - innerWidth")
                 if wide > 0:
                     out.append((name, "wider than the screen at 390 px", f"{wide} px"))
+                for src, waiting in pg.evaluate(PICTURES):
+                    if waiting:          # (a picture still to be taken: site.js steps its box aside)
+                        if notes is not None:
+                            notes.append((name, "a picture waiting to be taken", src))
+                    else:
+                        out.append((name, "a picture that doesn't load", src))
                 pg.close()
             b.close()
     finally:
@@ -268,14 +342,18 @@ def check(root, browser=True):
         if not os.path.exists(os.path.join(root, legal)):
             found.append((legal, "a legal page has moved", "the platforms' reviews point at it"))
     names = [n for n in pages(root) if n not in LEGAL]
+    hidden_parts = list(facts.get("parts_wait", {}))
     for name in names:
         raw = open(os.path.join(root, name), encoding="utf-8").read()
+        if "http-equiv=\"refresh\"" not in raw:
+            for what, where in line_finds(raw, name) + pro_part_finds(raw, facts):
+                found.append((name, what, where))
         for what, where in word_finds(raw):
             if what.startswith("Pro named"):
                 found.append((name, what, where))
             else:
                 notes.append((name, what, where))
-        for what, where in (name_finds(raw, facts.get("site_waits", {})) + facts_finds(raw, facts)
+        for what, where in (name_finds(raw, facts.get("site_waits", {}), hidden_parts, facts.get("chat_platforms")) + facts_finds(raw, facts)
                             + link_finds(raw, root) + whole_finds(raw, name)):
             found.append((name, what, where))
     for legal in LEGAL:
@@ -288,6 +366,17 @@ def check(root, browser=True):
         r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "whats_new.py"), "--check"], capture_output=True, text=True)
         if r.returncode:
             found.append(("new.html", "What's new is behind site-facts.json", "run python3 tools/whats_new.py"))
+    found += sitemap_finds(root, names + [n for n in LEGAL if os.path.exists(os.path.join(root, n))])
+    man = os.path.join(root, "site.webmanifest")
+    if os.path.exists(man) and json.load(open(man, encoding="utf-8")).get("description") != site_facts.LINE:
+        found.append(("site.webmanifest", "its description isn't the one line", site_facts.LINE))
+    if os.path.abspath(root) == ROOT:
+        import subprocess
+        for tool, what in (("facts.py", "a list behind site-facts.json, or a part with no line"),
+                           ("og.py", "og.png's words aren't the one line")):
+            r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", tool), "--check"], capture_output=True, text=True)
+            if r.returncode:
+                found.append((tool, what, r.stdout.strip().replace("\n", "; ")[:200]))
     dl = os.path.join(root, "tools", "download.py")
     if os.path.exists(dl) and os.path.exists(os.path.join(root, "download.json")):
         import subprocess
@@ -295,7 +384,7 @@ def check(root, browser=True):
         if r.returncode:
             found.append(("download.json", "the pages don't match the download switch", r.stdout.strip().replace("\n", "; ")[:200]))
     if browser:
-        found += browser_finds(root, names + [n for n in LEGAL if os.path.exists(os.path.join(root, n))])
+        found += browser_finds(root, names + [n for n in LEGAL if os.path.exists(os.path.join(root, n))], notes)
     check.notes = notes
     return found
 
