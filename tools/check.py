@@ -230,14 +230,17 @@ def line_finds(raw, name):
 
 def pro_part_finds(raw, f):
     """A part the facts file marks Pro is named only in a Pro section: on the Free and Pro page, or in a
-    section marked data-pro (Home's What's free, Features' With Pro)."""
+    section marked data-pro (Home's What's free, Features' With Pro). A name the free parts use
+    themselves ("Written recap", "Recap", "Dubbed clips") is free there, so it isn't one."""
     title = re.search(r"<title>([^<]*)</title>", raw)
     if title and "free and pro" in title.group(1).lower():
         return []
     rest = re.sub(r"<section\b[^>]*\sdata-pro\b[^>]*>.*?</section>", "", raw, flags=re.S)
     text = (text_of(rest) + " " + " ".join(re.findall(r'<meta [^>]*content="([^"]*)"', rest))).lower()
+    free = site_facts.free_words(f)
     return [("a Pro part named outside a Pro section", name) for name in site_facts.pro_adds(f)
-            if name.lower() in text]
+            if not re.search(r"\b" + re.escape(name.lower()) + r"\b", free)
+            and re.search(r"\b" + re.escape(name.lower()) + r"\b", text)]
 
 
 def parts_finds(root, f):
