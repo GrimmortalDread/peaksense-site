@@ -433,3 +433,5 @@ footer .legal { grid-column: 1 / -1; border-top: 1px solid var(--border); paddin
 .pro-adds { margin: 8px 0 0; padding-left: 1.2em; columns: 2; column-gap: 48px; max-width: 980px; }
 .pro-adds li { break-inside: avoid; margin-bottom: 8px; color: var(--muted); }
 @media (max-width: 640px) { .parts-list { grid-template-columns: minmax(0, 1fr); gap: 4px; } .parts-list dd { margin-bottom: 12px; } .pro-adds { columns: 1; } }
+/* Compare: the platforms' own clippers, under the clip sites' table */
+.cmp-sub { font-size: 20px; margin: 48px 0 10px; }
