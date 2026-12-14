@@ -3,5 +3,7 @@
   "version": "1.0.0",
   "size": "",
   "url": "https://github.com/GrimmortalDread/peaksense-releases/releases/latest/download/PeakSense-win-Setup.exe",
-  "signed": false
+  "signed": false,
+  "beta": true,
+  "discord": ""
 }

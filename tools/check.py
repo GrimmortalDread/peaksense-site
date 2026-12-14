@@ -45,6 +45,16 @@ And, as the site grows (PeakSense GAMEPLAN 12.38, WB10):
 - in the browser: every page at 390 px with nothing scrolling sideways, and
   every picture loads (one waiting for its retake, data-shot-img, is a note).
 
+And the download switch both ways (GAMEPLAN 12.38, WB9): the site as it is, and
+a copy with download.json's "on" flipped (made with tools/download.py, with
+stand-in version, size and links where the file has none; nothing is written
+here). Off: no download or beta page, nothing links to one, Home's email box is
+there for "Get notified", and no page but the legal ones names the beta. On:
+the page the buttons lead to (beta.html while "beta" is true, else
+download.html) is there, in sitemap.xml, the menu's button on every page leads
+to it, nothing leads to the gone email box, and the copy passes every check
+above, the browser's included.
+
 It prints each find with where it is, and exits 1 when there is one.
 """
 import argparse
@@ -360,7 +370,80 @@ def browser_finds(root, names, notes=None):
     return out
 
 
-def check(root, browser=True):
+def switch_finds(root):
+    """The pages against the download switch as download.json has it (WB9)."""
+    out = []
+    d = json.load(open(os.path.join(root, "download.json"), encoding="utf-8"))
+    names = [n for n in pages(root) if n not in LEGAL]
+    if not d.get("on"):
+        for gone in ("download.html", "beta.html"):
+            if os.path.exists(os.path.join(root, gone)):
+                out.append((gone, "there while the download is off", "run python3 tools/download.py"))
+        for name in names:
+            raw = shown(open(os.path.join(root, name), encoding="utf-8").read())
+            for ref in re.findall(r'href="([^"]*(?:download|beta)\.html[^"]*)"', raw):
+                out.append((name, "a link to a page that's there only once the download is on", ref))
+            if re.search(r"\bbeta\b", text_of(raw), re.I):
+                out.append((name, "the beta named while the download is off", ""))
+        home = os.path.join(root, "index.html")
+        if os.path.exists(home) and 'id="notify"' not in open(home, encoding="utf-8").read():
+            out.append(("index.html", "no email box for the Get notified buttons", ""))
+        return out
+    page = "beta.html" if d.get("beta") else "download.html"
+    if not os.path.exists(os.path.join(root, page)):
+        out.append((page, "not there while the download is on", "run python3 tools/download.py"))
+    sm = os.path.join(root, "sitemap.xml")
+    if os.path.exists(sm) and "https://peaksense.net/" + page not in open(sm, encoding="utf-8").read():
+        out.append((page, "not in sitemap.xml", ""))
+    for name in names:
+        raw = open(os.path.join(root, name), encoding="utf-8").read()
+        nav = re.search(r"<!-- dl:nav -->(.*?)<!-- /dl:nav -->", raw, re.S)
+        if name != page and (not nav or 'href="' + page + '"' not in nav.group(1)):
+            out.append((name, "the menu's button doesn't lead to " + page, ""))
+        if "#notify" in shown(raw):
+            out.append((name, "a link to the email box, gone once the download is on", "#notify"))
+    return out
+
+
+def flipped_copy(root, dest):
+    """The site copied into dest with download.json's "on" flipped and the pages made to match by the copy's
+    own tools/download.py. Where the file has no version, size or link, a stand-in that can't be a real
+    one (example.invalid) goes in the copy only."""
+    import shutil
+    import subprocess
+    shutil.copytree(root, dest, ignore=shutil.ignore_patterns(".git", "__pycache__"))
+    p = os.path.join(dest, "download.json")
+    d = json.load(open(p, encoding="utf-8"))
+    d["on"] = not d.get("on")
+    if d["on"]:
+        d["version"] = d.get("version") or "0.0.0-beta.0"
+        d["size"] = d.get("size") or "1 MB"
+        if d.get("beta") and "/releases/latest/" in d.get("url", ""):
+            d["url"] = "https://example.invalid/PeakSense-beta-Setup.exe"
+        if d.get("beta") and not d.get("discord"):
+            d["discord"] = "https://example.invalid/discord"
+    with open(p, "w", encoding="utf-8") as f:
+        json.dump(d, f, indent=2)
+    r = subprocess.run([sys.executable, os.path.join(dest, "tools", "download.py")], capture_output=True, text=True)
+    return d, r
+
+
+def other_state_finds(root, browser):
+    """Every check on a copy of the site with the switch the other way."""
+    import tempfile
+    with tempfile.TemporaryDirectory(prefix="ps-site-switch-") as tmp:
+        dest = os.path.join(tmp, "site")
+        d, r = flipped_copy(root, dest)
+        state = "switch " + ("on" if d["on"] else "off") + ", in a copy"
+        if r.returncode:
+            return [("download.json", "(" + state + ") tools/download.py refused", r.stdout.strip().replace("\n", "; ")[:200])], []
+        found = check(dest, browser, other=False)
+        notes = getattr(check, "notes", [])
+        return ([(n, "(" + state + ") " + w, where) for n, w, where in found],
+                [(n, "(" + state + ") " + w, where) for n, w, where in notes])
+
+
+def check(root, browser=True, other=True):
     found, notes = [], []
     facts = json.load(open(os.path.join(root, "site-facts.json"), encoding="utf-8"))
     for legal in LEGAL:
@@ -409,8 +492,14 @@ def check(root, browser=True):
         r = subprocess.run([sys.executable, dl, "--check"], capture_output=True, text=True)
         if r.returncode:
             found.append(("download.json", "the pages don't match the download switch", r.stdout.strip().replace("\n", "; ")[:200]))
+    if os.path.exists(os.path.join(root, "download.json")):
+        found += switch_finds(root)
     if browser:
         found += browser_finds(root, names + [n for n in LEGAL if os.path.exists(os.path.join(root, n))], notes)
+    if other and os.path.exists(os.path.join(root, "download.json")) and os.path.exists(os.path.join(root, "tools", "download.py")):
+        more, more_notes = other_state_finds(root, browser)
+        found += more
+        notes += more_notes
     check.notes = notes
     return found
 
