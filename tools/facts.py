@@ -25,6 +25,13 @@ The blocks:
                   stream, by the app's name, with its line from SAY below
     parts-pro     Features' With Pro: what Pro adds to those parts, and the parts
                   only Pro has
+    tab-NAME      (the remake's Homes) what a free tab of the app's menu does, in the
+                  app's own line (site-facts.json free_tabs), as tab-Live, tab-Chat ...
+    names-before, names-while, names-after
+                  (the remake's Homes) the free parts of the app by name, where they
+                  happen in the stream
+    pro-count-link  (the remake's Homes) the link to every Pro feature on the Free and
+                  Pro page, with their count
 
 What the site writes itself, once, is here: LINE (the owner's line for what
 PeakSense is, Dec 14), each part's line on the site (SAY: the app's own sentence
@@ -208,6 +215,15 @@ def block(name, f, indent):
         rows = "".join(f"{pad}  <dt>{e(p['name'])}</dt><dd>{e(fill(SAY[p['id']], f))}</dd>\n"
                        for p in free_parts(f, WHEN[name]) if p["id"] in SAY)
         return f'{pad}<dl class="parts-list">\n{rows}{pad}</dl>\n'
+    if name.startswith("tab-"):
+        says = {t["tab"]: t["says"] for t in f.get("free_tabs", [])}
+        return f'{pad}<p class="says">{e(says[name[4:]])}</p>\n'
+    if name.startswith("names-"):
+        lis = "".join(f"{pad}  <li>{e(p['name'])}</li>\n" for p in free_parts(f, WHEN["parts-" + name[6:]]))
+        return f'{pad}<ul class="names">\n{lis}{pad}</ul>\n'
+    if name == "pro-count-link":
+        n = sum(len(g.get("features", [])) for g in f.get("groups", []))
+        return f'{pad}<a href="pro.html#proMoreTitle">All {n} Pro features by name</a>\n'
     if name == "parts-pro":
         say = pro_says(f)
         lis = "".join(f"{pad}  <li><strong>{e(x)}.</strong> {e(say[x])}</li>\n" if say.get(x) else f"{pad}  <li>{e(x)}</li>\n"
