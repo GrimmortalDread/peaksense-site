@@ -14,7 +14,11 @@ name or a Pro feature is never typed on a page:
 The blocks:
     free-list     the free list (Home's What's free, the Free and Pro page's Free
                   column): the app's own free list first, then FREE_MORE below
-    pro-groups    the Free and Pro page's Pro column: each Pro group's line
+    pro-column    the Free and Pro page's Pro column: PRO_COLUMN below, each line
+                  standing for the Pro features it names (the owner, Dec 14, on six
+                  lines beside Free's eighteen: "we couldnt list more pro features?")
+    pro-count     the link under that column to every Pro feature, with their count
+    pro-groups    each Pro group's one line (the column until Dec 14; no page uses it)
     pro-features  the Free and Pro page: every Pro feature by name, by group
     parts-before, parts-while, parts-after
                   Features: each free part of the app where it happens in the
@@ -92,6 +96,49 @@ FREE_MORE = [
     "The phone page and the OBS dock",
 ]
 
+# The Free and Pro page's Pro column: a line, then the Pro features it stands for, by
+# their names in site-facts.json's groups. It is the pick of them, as long as the
+# Free column beside it (measure both when a line changes: the two boxes share a
+# height, so a longer list leaves the other box empty at the bottom); every Pro
+# feature is in pro-features further down the page, which the column links to with
+# their count. A name here the app no longer has stops the check. A line says what
+# makes it Pro (every stream, every new clip, many at once, by itself), because the
+# free list offers some of the same things by hand.
+PRO_COLUMN = [
+    ("Big moments saved and posted while you're still live",
+     ["Moments saved while live", "Moments posted while live"]),
+    ("Your Twitch category follows the game",
+     ["Category follows the game"]),
+    ("Clips, a montage and a recap from every new stream, ready when you sit down",
+     ["Clips from every stream", "A montage after each stream", "Recap"]),
+    ("A thumbnail, title, description and chapters for each stream, ready for one OK",
+     ["AI thumbnails", "Your stream, polished"]),
+    ("Your squad sent the clips and montages they're in",
+     ["Your squad's clips sent", "Your squad's montages"]),
+    ("Posts at your audience's hours, on the platforms you pick, while you're away",
+     ["Posts on schedule", "Your audience's hours"]),
+    ("Title and thumbnail tests on YouTube",
+     ["Title tests", "Thumbnail tests"]),
+    ("Creator codes and the right playlist on every post",
+     ["Creator codes", "Series and playlists"]),
+    ("Weekly Peak, Stream Wrapped and a morning report",
+     ["Weekly Peak every week", "Stream Wrapped", "Morning report"]),
+    ("Picks that learn from what you keep, and advice on which clips grow your channel",
+     ["Learns what you keep", "Insights' advice"]),
+    ("Trim, reframe, caption or queue many clips at once",
+     ["Trim selected clips", "Reframe selected clips", "Apply captions to selected clips", "Queue selected clips"]),
+    ("Your logo and brand kit on every video",
+     ["Your logo on every video", "Brand kit on everything"]),
+    ("Sound effects and stickers placed, and a crop that follows the action",
+     ["Sound effects placed", "Stickers placed", "Crop that follows the action"]),
+    ("Stream music taken out of every new clip",
+     ["Stream music taken out"]),
+    ("Captions in more languages and a dubbed version in your own voice, on every new clip",
+     ["Captions in more languages", "Dubbed clips"]),
+    ("Logins for your editor and mods, and AI assistants that can work PeakSense for you",
+     ["Editor and mod logins", "AI assistants"]),
+]
+
 MARK = re.compile(r"(<!-- facts:([\w-]+) -->)(.*?)(<!-- /facts:\2 -->)", re.S)
 
 
@@ -144,6 +191,11 @@ def block(name, f, indent):
     if name == "free-list":
         items = list(f.get("free", [])) + [fill(t, f) for t in FREE_MORE]
         return "".join(f"{pad}<li>{e(t)}</li>\n" for t in items)
+    if name == "pro-column":
+        return "".join(f"{pad}<li>{e(line)}</li>\n" for line, _ in PRO_COLUMN)
+    if name == "pro-count":
+        n = sum(len(g.get("features", [])) for g in f.get("groups", []))
+        return f'{pad}<a href="#proMoreTitle">All {n} Pro features by name</a>\n'
     if name == "pro-groups":
         return "".join(f"{pad}<li>{e(g['pro'])}</li>\n" for g in f.get("groups", []))
     if name == "pro-features":
@@ -173,9 +225,15 @@ def filled(page, f):
 
 
 def missing(f):
-    """What the site can't fill: a free part with no line in SAY, a block name it doesn't know."""
+    """What the site can't fill: a free part with no line in SAY, and a Pro column line that stands for
+    a feature the app doesn't have (or for one another line already stands for)."""
     out = [("a part with no line on the site (write it in tools/facts.py SAY)", p["name"])
            for p in free_parts(f) if p["id"] not in SAY]
+    have = [x for g in f.get("groups", []) for x in g.get("features", [])]
+    said = [x for _, names in PRO_COLUMN for x in names]
+    out += [("the Pro column names a feature the app doesn't have (tools/facts.py PRO_COLUMN)", x) for x in said if x not in have]
+    out += [("a Pro feature under two lines of the Pro column (tools/facts.py PRO_COLUMN)", x)
+            for x in sorted(set(said)) if said.count(x) > 1]
     return out
 
 
