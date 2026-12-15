@@ -12,9 +12,10 @@ three Homes show and writes them to app/r/ as NAME.webp and NAME@2x.webp. A cut 
 Two pictures are never used as they were taken, and their cuts here keep clear of what's wrong in them:
 - library: the second stream's clip is a recording of a browser with a sign-in address in it
   (readable at double size). Every Library cut ends above it (y 728).
-- streams: the list's thumbnails are recordings of the owner's desktop, one of them a Google
-  console page. The Streams cuts are the bar and the first row. A retake needs a stream of a game.
-Both pictures have that part painted over in their own background as they are opened (PAINT), so
+- streams: retaken on Dec 14 with two streams on the list (the newest and one whose thumbnail is a
+  game). The library's other two rows, a recording of a Google console page and a stream marked
+  Failed, were taken off the list in the private copy before the picture, so nothing is painted.
+The Library picture has that part painted over in its own background as it is opened (PAINT), so
 no file made here holds it. A page that shows the painted part says so beside it.
 """
 import os
@@ -78,7 +79,6 @@ CUTS = {
 # picture: (left, top, right, bottom, the pixel whose colour fills it), in the 1440x900 picture's
 # pixels. Painted as the picture is opened, so no cut of it can hold what's under the paint.
 PAINT = {
-    "streams": (265, 350, 1407, 749, (700, 735)),
     "library": (240, 735, 1440, 900, (250, 730)),
 }
 
