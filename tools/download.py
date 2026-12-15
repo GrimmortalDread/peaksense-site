@@ -30,6 +30,9 @@ What it changes, between <!-- dl:NAME --> marks on each page:
             size and Windows 10 and 11
     notify  Home's last section: the launch list's email box / the download
     head    Home's launch list script (gone once it's out)
+    hero    (the remake's Homes) the first screen's action: an email box in the site's own
+            style / the download button
+    signup  (the remake's Homes) the last section: the same email box / the download
 and sitemap.xml's download.html (or beta.html) line, and that page itself (made
 from the FAQ page's frame when on, removed when off). tools/check.py runs --check,
 and checks the site with the switch on too, in a copy.
@@ -99,7 +102,37 @@ def fragment(name, on, d):
     </div>
   </div>
 </section>'''
+    if name == "hero":
+        return (f'<span class="dl-cta"><a class="btn btn-primary" href="download.html">Download for Windows</a>'
+                f'<span class="dl-meta">{meta_line(d)}</span></span>' if on else email_box("heroEmail"))
+    if name == "signup":
+        if on:
+            return fragment("notify", on, d)
+        return f'''<section id="notify" aria-labelledby="notifyTitle">
+  <div class="wrap">
+    <div class="notify">
+      <h2 id="notifyTitle">The Windows download is almost ready</h2>
+      <p class="muted">Leave your email and you'll get one message when it's out. No newsletter.</p>
+      {email_box("endEmail")}
+      <p class="fine">Your email is only used to tell you PeakSense has launched. See the <a href="privacy.html">privacy policy</a>.</p>
+    </div>
+  </div>
+</section>'''
     raise ValueError("unknown mark " + name)
+
+
+# The remake's email box (PeakSense docs/site/README.md, the Dec 14 remake, fault F8): the launch list's
+# own address for a plain form, so the box is the site's, is there with the page and works with scripts
+# off. LIST is the list's key, the one the widget uses. Not tried with an address yet: try it once
+# before a page with it goes up.
+LIST = "m6QTxF"
+
+
+def email_box(input_id):
+    return (f'<form class="signup" action="https://getlaunchlist.com/s/{LIST}" method="POST">'
+            f'<label class="sr-only" for="{input_id}">Your email</label>'
+            f'<input id="{input_id}" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>'
+            f'<button class="btn btn-primary" type="submit">Get notified at launch</button></form>')
 
 
 def beta_fragment(name, d):
@@ -110,11 +143,11 @@ def beta_fragment(name, d):
         return '<a class="btn btn-primary" href="beta.html">Get the beta</a>'
     if name == "foot":
         return '<li><a href="beta.html">The beta</a></li>'
-    if name == "cta":
+    if name in ("cta", "hero"):
         return cta
     if name == "head":
         return ""
-    if name == "notify":
+    if name in ("notify", "signup"):
         return f'''<section id="download" aria-labelledby="downloadTitle">
   <div class="wrap">
     <div class="notify">
