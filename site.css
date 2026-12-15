@@ -148,6 +148,7 @@ tbody tr:hover td, tbody tr:hover th { background-color: rgba(255,255,255,0.02);
 .plan.pro { border-color: color-mix(in srgb, var(--green) 55%, var(--border)); }
 .price { font: 800 36px/1 var(--display); font-stretch: 110%; }
 .price small { font: 500 16px var(--body); color: var(--muted); margin-left: 6px; }
+.plan-lead { margin: 0; font-size: 15px; font-weight: 600; }
 .plan ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .plan li { padding-left: 22px; position: relative; font-size: 15px; }
 .plan li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 9px; height: 5px; border-left: 2px solid var(--green); border-bottom: 2px solid var(--green); transform: rotate(-45deg); }
