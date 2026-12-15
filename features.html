@@ -6,7 +6,7 @@
 <title>Features | PeakSense</title>
 <meta name="description" content="The free app for everything around your stream, part by part: what PeakSense does before you go live, while you're live and after you end it.">
 <link rel="canonical" href="https://peaksense.net/features.html">
-<meta name="theme-color" content="#0f0d13">
+<meta name="theme-color" content="#0b0a0e">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://peaksense.net/features.html">
 <meta property="og:site_name" content="PeakSense">
@@ -46,9 +46,8 @@
   </div>
 </header>
 <main id="main">
-<section aria-labelledby="featTitle">
+<section class="page-open" aria-labelledby="featTitle">
   <div class="wrap">
-    <div class="page-hero">
     <div class="section-head">
       <h1 id="featTitle">Everything around your stream</h1>
       <p>PeakSense is a free streaming toolkit for Windows. This is what it does before you go live, while you're live and after you end it, in that order, with each part by its name in the app. Everything above the last section is free.</p>
@@ -56,10 +55,16 @@
         <a href="#before">Before you go live</a><a href="#live">While you're live</a><a href="#after">After you end it</a><a href="#yours">It stays with you</a>
       </nav>
     </div>
-    <figure class="stage-shot page-hero-shot reveal"><img src="app-home.webp" width="1600" height="784" alt="The PeakSense app on its Home page: new clips to review, your last stream, the posting queue and this week's views."></figure>
+  </div>
+</section>
+
+<section id="before" aria-labelledby="beforeTitle">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="beforeTitle">Before you go live</h2>
+      <p>Your game, OBS, your camera and what the stream is called, all from the Live and Games pages.</p>
     </div>
-    <div class="chapter" id="before">
-      <header class="reveal"><h2>Before you go live</h2><p>Your game, OBS, your camera and what the stream is called, all from the Live and Games pages.</p></header>
+    <div class="group">
       <!-- facts:parts-before -->
       <dl class="parts-list">
         <dt>Launch and go live</dt><dd>One button on a game starts it through its store, starts OBS if it isn't open, and counts down over your game while it loads, where only you see it. At zero you're live, after your intro if you picked one.</dd>
@@ -78,184 +83,143 @@
         <dt>Go live with it</dt><dd>For a game you play on a console. It sets the game on every platform and goes live, with Starting soon counting down on stream.</dd>
       </dl>
       <!-- /facts:parts-before -->
-      <h3 class="subhead" id="brand">Your brand</h3>
-      <div class="scene-row">
-        <div class="copy reveal">
-          <h3>Overlays that drop into OBS</h3>
-          <p>Starting soon, BRB and ending screens, panels and emotes in your colours, added to OBS in one click.</p>
-        </div>
-        <figure class="shot reveal" data-shot="shots/stream-pack.webp"><img data-shot-img src="shots/stream-pack.webp" alt="The stream pack: a tip alert with its sound, waiting music, a Just Chatting background and Twitch panels in your colours." loading="lazy"></figure>
+      <div class="pieces">
+        <figure class="piece"><picture class="runs"><source media="(max-width: 760px)" srcset="app/r/live-run-p.webp 1x, app/r/live-run-p@2x.webp 2x" width="480" height="264"><img src="app/r/live-run.webp" srcset="app/r/live-run.webp 1x, app/r/live-run@2x.webp 2x" width="688" height="264" alt="The Live page's check before you go live: what Go live opens on, OBS marked as not set up with a Set up OBS button, and room for videos, 269 GB free." loading="lazy"></picture><figcaption>Live, the check before you go live, on a PC where OBS isn't set up yet</figcaption></figure>
+        <figure class="piece slim"><picture><source media="(max-width: 760px)" srcset="app/r/games-one.webp 1x, app/r/games-one@2x.webp 2x" width="262" height="612"><img src="app/r/games-two.webp" srcset="app/r/games-two.webp 1x, app/r/games-two@2x.webp 2x" width="557" height="630" alt="Two games on the Games page. Fortnite, in 19 streams, has Launch and Launch and go live. World of Warcraft is marked not installed on this PC." loading="lazy"></picture><figcaption>Games: one to launch and go live with, one that isn't installed on this PC</figcaption></figure>
       </div>
-      <div class="scene-row flip">
-        <div class="copy reveal">
-          <h3>A mascot, made on your own graphics card</h3>
-          <p>Describe it or drop in a drawing, and it stays the same character every time.</p>
-        </div>
-        <figure class="shot narrow reveal" data-shot="shots/mascot.webp"><img data-shot-img src="shots/mascot.webp" alt="The mascot studio with a row of drawings of the same character." loading="lazy"></figure>
-      </div>
-      <div class="scene-row">
-        <div class="copy reveal">
-          <h3>An intro and outro from your logo</h3>
-          <p>Your logo animated with a sound, made wide for YouTube and tall for Shorts.</p>
-        </div>
-        <figure class="shot reveal" data-shot="shots/intro-maker.webp"><img data-shot-img src="shots/intro-maker.webp" alt="The intro maker: a logo spinning in over a hexagon pattern, with style and look options below." loading="lazy"></figure>
-      </div>
-      <details class="more-box">
-        <summary>4 more things in this part</summary>
-      <div class="minis">
-        <div><h3>A live card the moment you start</h3><p>Discord hears about it at once.</p></div>
-        <div><h3>Your own Discord bot</h3><p>Your name and logo, and live posts that update themselves.</p></div>
-        <div><h3>A pre-stream check</h3><p>OBS, your mic and drive space checked in one click.</p></div>
-        <div><h3>Sound family</h3><p>Stingers and alerts from your intro's jingle.</p></div>
-      </div>
-      </details>
     </div>
-    <div class="chapter" id="live">
-      <header class="reveal"><h2>While you're live</h2><p>OBS moved through your scenes, chat over your game, and a warning when something goes wrong while you can still fix it.</p></header>
-      <!-- facts:parts-while -->
-      <dl class="parts-list">
-        <dt>Run of show</dt><dd>Moves OBS through your scenes for you: Starting soon, your intro, the game, and the Ending scene when you press End. The stream never ends by itself.</dd>
-        <dt>Auto quality</dt><dd>Pick the sources and filters your stream can do without, like a second camera or a blur, and one key hides them while OBS struggles and puts them back after.</dd>
-        <dt>Warnings while you’re live</dt><dd>When your mic goes quiet or the stream starts to lag, a small warning shows in the corner of your screen with a sound you hear even in a full-screen game. It never takes the game's focus.</dd>
-        <dt>Add to OBS</dt><dd>Puts your chat from Twitch, YouTube and Kick on stream as a source in OBS. PeakSense adds it once, and after that a change to how it looks shows on stream straight away.</dd>
-        <dt>Open reading window</dt><dd>Your chat in a see-through window over your game, for when you stream on one screen. Move it, size it and hide it with a key, and your clicks go through to the game.</dd>
-      </dl>
-      <!-- /facts:parts-while -->
-      <h3 class="subhead" id="detection">Finding the moments</h3>
-      <div class="scene-row">
-        <div class="copy reveal">
-          <h3>Mark one yourself</h3>
-          <p>A hotkey, a Stream Deck button, <code>!clip</code> in chat or your phone. PeakSense marks the rest as they happen.</p>
-        </div>
-        <figure class="shot tall reveal" data-shot="shots/phone.webp"><img data-shot-img src="shots/phone.webp" alt="The phone remote while live: a big Mark this moment button, Post this now, and quick Clutch, Funny and Fail marks." loading="lazy"></figure>
-      </div>
-      <details class="more-box">
-        <summary>3 more things in this part</summary>
-      <div class="minis">
-        <div><h3>Keyword search</h3><p>Every time you said “clutch”, found.</p></div>
-        <div><h3>Smart edges</h3><p>A clip never cuts you off mid-sentence.</p></div>
-        <div><h3>Local AI scoring</h3><p>Optional, through Ollama on your PC.</p></div>
-      </div>
-      </details>
+    <h3 class="subhead" id="brand">Your brand</h3>
+    <figure class="piece"><picture class="runs"><source media="(max-width: 760px)" srcset="app/r/brand-two.webp 1x, app/r/brand-two@2x.webp 2x" width="546" height="588"><img src="app/r/brand-made.webp" srcset="app/r/brand-made.webp 1x, app/r/brand-made@2x.webp 2x" width="1092" height="588" alt="Brand, What's made from it: an intro and outro, a stream pack, alerts and sounds, banners and profile pictures, a schedule picture, a live now card, a bio and tagline, and thumbnails, each marked up to date." loading="lazy"></picture><figcaption>Brand, What's made from it: eight things made from one logo and its colours</figcaption></figure>
+    <div class="minis">
+      <div><h3>Overlays that drop into OBS</h3><p>Starting soon, BRB and ending screens, panels and emotes in your colours, added to OBS in one click.</p></div>
+      <div><h3>A mascot, made on your own graphics card</h3><p>Describe it or drop in a drawing, and it stays the same character every time.</p></div>
+      <div><h3>An intro and outro from your logo</h3><p>Your logo animated with a sound, made wide for YouTube and tall for Shorts.</p></div>
+      <div><h3>A live card the moment you start</h3><p>Discord hears about it at once.</p></div>
+      <div><h3>Your own Discord bot</h3><p>Your name and logo, and live posts that update themselves.</p></div>
+      <div><h3>A pre-stream check</h3><p>OBS, your mic and drive space checked in one click.</p></div>
+      <div><h3>Sound family</h3><p>Stingers and alerts from your intro's jingle.</p></div>
     </div>
-    <div class="chapter" id="after">
-      <header class="reveal"><h2>After you end it</h2><p>How the stream went, who was on it, and everything made from it: clips, montages, a written recap, an audio version and the week's posts.</p></header>
-      <!-- facts:parts-after -->
-      <dl class="parts-list">
-        <dt>How the stream went</dt><dd>For each stream PeakSense watched live, its viewers, chat and followers on every platform.</dd>
-        <dt>Identify speakers</dt><dd>PeakSense tells the voices on a stream apart. Give them names, and your clips, their descriptions and the AI use them.</dd>
-        <dt>Your squad</dt><dd>Sends each teammate you've named the clips they talk in, to their Discord channel, when you press Send.</dd>
-        <dt>Squad view</dt><dd>A teammate's recording of the same session next to yours, lined up by the sound you share, stacked for a Short or side by side.</dd>
-        <dt>Make a best-of</dt><dd>Tick a few streams and get their best moments as one video, in stream order or the strongest first.</dd>
-        <dt>Your voice</dt><dd>A copy of your own voice for dubbed clips and narration, made and kept on this PC.</dd>
-        <dt>Dub the voice too</dt><dd>A clip's speech in another language, said in your own voice. Only your lines are said again, and everyone else's stay as they were.</dd>
-        <dt>Narrator</dt><dd>Spoken lines over a video, in your voice or the narrator's own, with the stream's sound dipped under them.</dd>
-        <dt>Your stream on YouTube or Twitch</dt><dd>Chapters, a title, a description and a thumbnail for the stream itself, ready to copy to YouTube or Twitch.</dd>
-        <dt>Written recap</dt><dd>A few sentences on the stream and its best moment, ready to post to Discord.</dd>
-        <dt>Audio version</dt><dd>The stream's talk as an audio file with chapters, ready for a podcast app.</dd>
-        <dt>Sponsored</dt><dd>One switch on a post a brand paid for. YouTube shows it as a paid promotion and TikTok as a paid partnership.</dd>
-      </dl>
-      <!-- /facts:parts-after -->
-      <h3 class="subhead" id="editing">The editor</h3>
-      <div class="scene-row">
-        <div class="copy reveal">
-          <h3>Go through the stream yourself</h3>
-          <p>Open the whole stream, search what you said, and clip anything it missed.</p>
-        </div>
-        <figure class="shot reveal" data-shot="shots/vod-editor.webp"><img data-shot-img src="shots/vod-editor.webp" alt="A whole stream open in the editor, with Clip this moment and transcript search." loading="lazy"></figure>
-      </div>
-      <div class="scene-row flip">
-        <div class="copy reveal">
-          <h3>Captions people read</h3>
-          <p>Word-by-word styles you preview on the clip, with any word fixable on the timeline.</p>
-        </div>
-        <figure class="shot narrow reveal" data-shot="shots/captions.webp"><img data-shot-img src="shots/captions.webp" alt="The caption style gallery with several word-by-word styles shown on the clip." loading="lazy"></figure>
-      </div>
-      <div class="scene-row">
-        <div class="copy reveal">
-          <h3>Sound you can mix</h3>
-          <p>Your voice and the game turned up or down separately, even from one track.</p>
-        </div>
-        <figure class="shot narrow reveal" data-shot="shots/editor-sound.webp"><img data-shot-img src="shots/editor-sound.webp" alt="Voice and game sound sliders with Hear it, the stream music option, Clean voice and Trim dead air." loading="lazy"></figure>
-      </div>
-      <details class="more-box">
-        <summary>5 more things in this part</summary>
-      <div class="minis">
-        <div><h3>Every change plays as you make it</h3><p>No render to see what you did.</p></div>
-        <div><h3>Trim, cut and speed</h3><p>Skip the slow bits, slow the big play.</p></div>
-        <div><h3>Text, filters and music</h3><p>Titles, filters, fades and music.</p></div>
-        <div><h3>Chat on screen</h3><p>The chat from that moment, on the clip.</p></div>
-        <div><h3>Undo for everything</h3><p>Every change can be undone, so nothing asks if you're sure.</p></div>
-      </div>
-      </details>
-      <h3 class="subhead" id="montages">Montages</h3>
-      <div class="scene-row">
-        <div class="copy reveal">
-          <h3>Your best clips back to back</h3>
-          <p>Swap, add or move any of them and watch it play, with your intro and outro and a transition at every join.</p>
-        </div>
-        <figure class="shot tall reveal" data-shot="shots/intro-outro.webp"><img data-shot-img src="shots/intro-outro.webp" alt="Intro and outro on the Publish tab: which intro and outro, how it goes into the video and how it goes out to the outro." loading="lazy"></figure>
-      </div>
-      <details class="more-box">
-        <summary>2 more things in this part</summary>
-      <div class="minis">
-        <div><h3>Thumbnails</h3><p>From the clip's best frames, in your template.</p></div>
-        <div><h3>A multi-stream editor</h3><p>Several streams in one video.</p></div>
-      </div>
-      </details>
-      <h3 class="subhead" id="posting">Posting and Insights</h3>
-      <div class="scene-row">
-        <div class="copy reveal">
-          <h3>Know what's working</h3>
-          <p>What gets watched, when your viewers show up, and what to post next.</p>
-        </div>
-        <figure class="shot reveal" data-shot="shots/analytics.webp"><img data-shot-img src="shots/analytics.webp" alt="Insights: views by post and by type of moment, and the best hours to post." loading="lazy"></figure>
-      </div>
-      <details class="more-box">
-        <summary>3 more things in this part</summary>
-      <div class="minis">
-        <div><h3>YouTube</h3><p>Shorts with titles filled in.</p></div>
-        <div><h3>TikTok</h3><p>Straight from the editor.</p></div>
-        <div><h3>A media kit</h3><p>Your numbers on one page for sponsors.</p></div>
-      </div>
-      </details>
+  </div>
+</section>
+
+<section id="live" aria-labelledby="liveTitle">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="liveTitle">While you're live</h2>
+      <p>OBS moved through your scenes, chat over your game, and a warning when something goes wrong while you can still fix it.</p>
     </div>
-    <div class="chapter" id="yours">
-      <header class="reveal"><h2>It all stays with you</h2><p>It runs on your PC, so there are no credits to buy and nothing of yours to upload.</p></header>
-      <div class="scene-row">
-        <div class="copy reveal">
-          <h3>Your PC, your files</h3>
-          <p>Everything runs on your computer, and it only goes online to post to your accounts.</p>
-        </div>
-        <figure class="shot reveal" data-shot="shots/library.webp"><img data-shot-img src="shots/library.webp" alt="The library: recaps and renders as cards, each with its quality, length, chapters and Edit and Post." loading="lazy"></figure>
+    <div class="group flip">
+      <figure class="piece tall"><img src="app/r/chat-preview.webp" srcset="app/r/chat-preview.webp 1x, app/r/chat-preview@2x.webp 2x" width="482" height="687" alt="Chat's preview with sample messages from Twitch, YouTube and Kick in one list, each with its platform's mark." loading="lazy"><figcaption>Chat's preview, showing the app's sample messages from all three platforms</figcaption></figure>
+      <div class="beside">
+        <!-- facts:parts-while -->
+        <dl class="parts-list">
+          <dt>Run of show</dt><dd>Moves OBS through your scenes for you: Starting soon, your intro, the game, and the Ending scene when you press End. The stream never ends by itself.</dd>
+          <dt>Auto quality</dt><dd>Pick the sources and filters your stream can do without, like a second camera or a blur, and one key hides them while OBS struggles and puts them back after.</dd>
+          <dt>Warnings while you’re live</dt><dd>When your mic goes quiet or the stream starts to lag, a small warning shows in the corner of your screen with a sound you hear even in a full-screen game. It never takes the game's focus.</dd>
+          <dt>Add to OBS</dt><dd>Puts your chat from Twitch, YouTube and Kick on stream as a source in OBS. PeakSense adds it once, and after that a change to how it looks shows on stream straight away.</dd>
+          <dt>Open reading window</dt><dd>Your chat in a see-through window over your game, for when you stream on one screen. Move it, size it and hide it with a key, and your clicks go through to the game.</dd>
+        </dl>
+        <!-- /facts:parts-while -->
+        <figure class="piece"><picture class="runs"><source media="(max-width: 760px)" srcset="app/r/chat-from-p.webp 1x, app/r/chat-from-p@2x.webp 2x" width="480" height="248"><img src="app/r/chat-from.webp" srcset="app/r/chat-from.webp 1x, app/r/chat-from@2x.webp 2x" width="644" height="248" alt="Where chat comes from: Twitch, YouTube and Kick, each with a switch that is on." loading="lazy"></picture><figcaption>Chat, where it comes from: three platforms, each with its own switch</figcaption></figure>
+        <p class="dnote">Not pictured: chat over a game, and a warning while live. Both need a stream running, so their pictures wait for one.</p>
       </div>
-      <details class="more-box">
-        <summary>3 more things in this part</summary>
-      <div class="minis">
-        <div><h3>Works on NVIDIA, AMD and Intel</h3><p>Fast on a graphics card, fine without one.</p></div>
-        <div><h3>Never a half-saved file</h3><p>Renders are saved whole or not at all.</p></div>
-        <div><h3>Back up and move</h3><p>Move everything to a new PC at once.</p></div>
-      </div>
-      </details>
+    </div>
+    <h3 class="subhead" id="detection">Finding the moments</h3>
+    <div class="minis">
+      <div><h3>Mark one yourself</h3><p>A hotkey, a Stream Deck button, <code>!clip</code> in chat or your phone. PeakSense marks the rest as they happen.</p></div>
+      <div><h3>Keyword search</h3><p>Every time you said “clutch”, found.</p></div>
+      <div><h3>Smart edges</h3><p>A clip never cuts you off mid-sentence.</p></div>
+      <div><h3>Local AI scoring</h3><p>Optional, through Ollama on your PC.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="after" aria-labelledby="afterTitle">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="afterTitle">After you end it</h2>
+      <p>How the stream went, who was on it, and everything made from it: clips, montages, a written recap, an audio version and the week's posts.</p>
+    </div>
+    <figure class="piece"><picture class="runs"><source media="(max-width: 760px)" srcset="app/r/library-two.webp 1x, app/r/library-two@2x.webp 2x" width="464" height="555"><img src="app/r/library-clips.webp" srcset="app/r/library-clips.webp 1x, app/r/library-clips@2x.webp 2x" width="1168" height="555" alt="The Library: five clips from one Fortnite stream, each with its name, why it was picked and its score. Four are queued to post on Dec 16 and 17." loading="lazy"></picture><figcaption>Library: five clips made from one stream, four of them queued to post</figcaption></figure>
+    <!-- facts:parts-after -->
+    <dl class="parts-list">
+      <dt>How the stream went</dt><dd>For each stream PeakSense watched live, its viewers, chat and followers on every platform.</dd>
+      <dt>Identify speakers</dt><dd>PeakSense tells the voices on a stream apart. Give them names, and your clips, their descriptions and the AI use them.</dd>
+      <dt>Your squad</dt><dd>Sends each teammate you've named the clips they talk in, to their Discord channel, when you press Send.</dd>
+      <dt>Squad view</dt><dd>A teammate's recording of the same session next to yours, lined up by the sound you share, stacked for a Short or side by side.</dd>
+      <dt>Make a best-of</dt><dd>Tick a few streams and get their best moments as one video, in stream order or the strongest first.</dd>
+      <dt>Your voice</dt><dd>A copy of your own voice for dubbed clips and narration, made and kept on this PC.</dd>
+      <dt>Dub the voice too</dt><dd>A clip's speech in another language, said in your own voice. Only your lines are said again, and everyone else's stay as they were.</dd>
+      <dt>Narrator</dt><dd>Spoken lines over a video, in your voice or the narrator's own, with the stream's sound dipped under them.</dd>
+      <dt>Your stream on YouTube or Twitch</dt><dd>Chapters, a title, a description and a thumbnail for the stream itself, ready to copy to YouTube or Twitch.</dd>
+      <dt>Written recap</dt><dd>A few sentences on the stream and its best moment, ready to post to Discord.</dd>
+      <dt>Audio version</dt><dd>The stream's talk as an audio file with chapters, ready for a podcast app.</dd>
+      <dt>Sponsored</dt><dd>One switch on a post a brand paid for. YouTube shows it as a paid promotion and TikTok as a paid partnership.</dd>
+    </dl>
+    <!-- /facts:parts-after -->
+    <h3 class="subhead" id="editing">The editor</h3>
+    <figure class="piece"><picture><source media="(max-width: 760px)" srcset="app/r/editor-preview.webp 1x, app/r/editor-preview@2x.webp 2x" width="420" height="525"><img src="app/r/editor-wide.webp" srcset="app/r/editor-wide.webp 1x, app/r/editor-wide@2x.webp 2x" width="1208" height="900" alt="A clip open in the editor: looks and layouts on the left, the clip playing upright in the middle, and under it the timeline with the video, its sound and its captions." loading="lazy"></picture><figcaption>Editor: a clip with its layouts on the left and its timeline underneath</figcaption></figure>
+    <div class="minis">
+      <div><h3>Go through the stream yourself</h3><p>Open the whole stream, search what you said, and clip anything it missed.</p></div>
+      <div><h3>Captions people read</h3><p>Word-by-word styles you preview on the clip, with any word fixable on the timeline.</p></div>
+      <div><h3>Sound you can mix</h3><p>Your voice and the game turned up or down separately, even from one track.</p></div>
+      <div><h3>Every change plays as you make it</h3><p>No render to see what you did.</p></div>
+      <div><h3>Trim, cut and speed</h3><p>Skip the slow bits, slow the big play.</p></div>
+      <div><h3>Text, filters and music</h3><p>Titles, filters, fades and music.</p></div>
+      <div><h3>Chat on screen</h3><p>The chat from that moment, on the clip.</p></div>
+      <div><h3>Undo for everything</h3><p>Every change can be undone, so nothing asks if you're sure.</p></div>
+    </div>
+    <h3 class="subhead" id="montages">Montages</h3>
+    <div class="minis">
+      <div><h3>Your best clips back to back</h3><p>Swap, add or move any of them and watch it play, with your intro and outro and a transition at every join.</p></div>
+      <div><h3>Thumbnails</h3><p>From the clip's best frames, in your template.</p></div>
+      <div><h3>A multi-stream editor</h3><p>Several streams in one video.</p></div>
+    </div>
+    <p class="dnote">Not pictured: a montage. The library these pictures were taken from has none yet.</p>
+    <h3 class="subhead" id="posting">Posting and Insights</h3>
+    <div class="pieces">
+      <figure class="piece"><picture class="runs"><source media="(max-width: 760px)" srcset="app/r/publish-days.webp 1x, app/r/publish-days@2x.webp 2x" width="474" height="190"><img src="app/r/publish-week.webp" srcset="app/r/publish-week.webp 1x, app/r/publish-week@2x.webp 2x" width="1144" height="290" alt="Publish, this week: four clips queued on Wednesday and Thursday at 13:00 and 21:00, with eight free slots on the other days." loading="lazy"></picture><figcaption>Publish: the week, with four posts queued and eight free slots</figcaption></figure>
+      <figure class="piece"><picture class="runs"><source media="(max-width: 760px)" srcset="app/r/insights-p.webp 1x, app/r/insights-p@2x.webp 2x" width="480" height="380"><img src="app/r/insights-main.webp" srcset="app/r/insights-main.webp 1x, app/r/insights-main@2x.webp 2x" width="1144" height="380" alt="Insights: 2,683 views gained in the last 28 days, 6 posts, a typical Short at 1,715 views, and a chart of views per day. The followers tile reads Connect YouTube or Twitch to see it." loading="lazy"></picture><figcaption>Insights: views over the last 28 days. Followers show once YouTube or Twitch is connected</figcaption></figure>
+    </div>
+    <div class="minis">
+      <div><h3>Know what's working</h3><p>What gets watched, when your viewers show up, and what to post next.</p></div>
+      <div><h3>YouTube</h3><p>Shorts with titles filled in.</p></div>
+      <div><h3>TikTok</h3><p>Straight from the editor.</p></div>
+      <div><h3>A media kit</h3><p>Your numbers on one page for sponsors.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="yours" aria-labelledby="yoursTitle">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="yoursTitle">It all stays with you</h2>
+      <p>It runs on your PC, so there are no credits to buy and nothing of yours to upload.</p>
+    </div>
+    <div class="minis four">
+      <div><h3>Your PC, your files</h3><p>Everything runs on your computer, and it only goes online to post to your accounts.</p></div>
+      <div><h3>Works on NVIDIA, AMD and Intel</h3><p>Fast on a graphics card, fine without one.</p></div>
+      <div><h3>Never a half-saved file</h3><p>Renders are saved whole or not at all.</p></div>
+      <div><h3>Back up and move</h3><p>Move everything to a new PC at once.</p></div>
     </div>
   </div>
 </section>
 
 <section id="pro" aria-labelledby="proPartTitle" data-pro>
   <div class="wrap">
-    <div class="section-head reveal">
+    <div class="section-head">
       <h2 id="proPartTitle">With Pro</h2>
       <p>Pro is optional: $69 once, and free to try for 30 days. These are the parts it adds, done for you.</p>
     </div>
     <div class="items">
-        <div><h3>Your look on everything made for you</h3><p>Scheduled clips carry your watermark and captions.</p></div>
-        <div><h3>Post while you're still live</h3><p>A big moment can be a Short before you end.</p></div>
-        <div><h3>Never the same moment twice</h3><p>Reprocessing skips what's already clipped.</p></div>
-        <div><h3>Bulk tools</h3><p>Edit or queue many clips at once.</p></div>
-        <div><h3>A recap of the whole stream</h3><p>The best stretches with YouTube chapters. <a href="pro.html#upclose">See it</a>.</p></div>
-        <div><h3>A schedule that posts for you</h3><p>Posts at the hours your viewers show up. <a href="pro.html#upclose">See it</a>.</p></div>
-        <div><h3>A morning report</h3><p>Last night's clips and views, daily.</p></div>
-        <div><h3>Editor and mod logins</h3><p>Let a trusted mod edit from their PC.</p></div>
+      <div><h3>Your look on everything made for you</h3><p>Scheduled clips carry your watermark and captions.</p></div>
+      <div><h3>Post while you're still live</h3><p>A big moment can be a Short before you end.</p></div>
+      <div><h3>Never the same moment twice</h3><p>Reprocessing skips what's already clipped.</p></div>
+      <div><h3>Bulk tools</h3><p>Edit or queue many clips at once.</p></div>
+      <div><h3>A recap of the whole stream</h3><p>The best stretches with YouTube chapters.</p></div>
+      <div><h3>A schedule that posts for you</h3><p>Posts at the hours your viewers show up.</p></div>
+      <div><h3>A morning report</h3><p>Last night's clips and views, daily.</p></div>
+      <div><h3>Editor and mod logins</h3><p>Let a trusted mod edit from their PC.</p></div>
     </div>
     <h3 class="subhead">And with the parts above</h3>
     <!-- facts:parts-pro -->
@@ -281,11 +245,12 @@
   </div>
 </section>
 </main>
+
 <footer>
   <div class="wrap">
     <div>
       <a class="brand" href="./" aria-label="PeakSense home"><img src="brand/peaksense-logo-dark.svg" alt="PeakSense" width="152" height="26"></a>
-      <p style="margin-top:14px; max-width:320px;">The free app for everything around your stream, on your own Windows PC.</p>
+      <p class="foot-line">The free app for everything around your stream, on your own Windows PC.</p>
     </div>
     <div>
       <h2>Product</h2>

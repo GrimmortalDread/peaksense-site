@@ -1,36 +1,30 @@
 #!/usr/bin/env python3
-"""Check the draft Homes of the remake (home-a.html, home-b.html, home-c.html) the way a real Home is checked.
+"""The site's check with the graphics card left alone, and two checks more.
 
-  python tools/remake_check.py            every draft
-  python tools/remake_check.py home-b.html
+  python tools/remake_check.py
 
-A draft isn't in the menu or the sitemap and tells search engines to stay away, so tools/check.py
-on the folder as it stands would hold that against it. So each draft is checked as the Home it
-would be: the site is copied to a temp folder, the draft goes in as index.html (the other drafts
-left out, its "noindex" line taken off), and tools/check.py runs on the copy with everything on:
-the words, the facts, Pro in one section, the links, the download switch both ways, and the page
-at 390 px wide. The browser is the PC's own Chrome with its graphics off, so the graphics card
-stays free.
+tools/check.py runs on the site as it stands with everything on: the words, the facts, Pro in one
+section, the links, the sitemap, the download switch both ways, and every page at 390 px wide. Its
+browser pass is swapped for one on the PC's own Chrome with its graphics off, so the graphics card
+stays free (check.py's own pass starts a browser that uses it).
 
-Two more checks that check.py doesn't make, for what these drafts add:
+Two more checks that check.py doesn't make:
   - a sentence marked data-fact="name" is, word for word, that line in site-facts.json
     (data-fact="free_line", data-fact="groups.live.pro");
-  - every dollar figure on a draft is the price, or is on compare.html, where each is sourced.
+  - every dollar figure on a page is the price, $0, or is on compare.html, where each is sourced.
 
-Exit 1 when anything is found.
+It began as the check for the three draft Homes of the Dec 14 remake (step 3); the owner picked
+one, it became Home, and this now checks the whole site. Exit 1 when anything is found.
 """
 import html
 import importlib.util
 import json
 import os
 import re
-import shutil
 import sys
-import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-DRAFTS = ["home-a.html", "home-b.html", "home-c.html"]
 CHROME = os.environ.get("PEAKSENSE_CHROME", "C:/Program Files/Google/Chrome/Application/chrome.exe")
 GPU_OFF = ["--disable-gpu", "--disable-gpu-compositing", "--disable-gpu-rasterization",
            "--disable-accelerated-video-decode", "--disable-accelerated-video-encode",
@@ -85,15 +79,6 @@ def gpu_off_browser(check):
     return finds
 
 
-def as_home(draft, dest):
-    """The site in dest with this draft as its Home."""
-    shutil.copytree(ROOT, dest, ignore=shutil.ignore_patterns(".git", "__pycache__", *DRAFTS))
-    raw = open(os.path.join(ROOT, draft), encoding="utf-8").read()
-    raw = re.sub(r'\s*<meta name="robots" content="noindex">', "", raw)
-    with open(os.path.join(dest, "index.html"), "w", encoding="utf-8", newline="") as f:
-        f.write(raw)
-
-
 def said(raw):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", raw))).strip()
 
@@ -130,34 +115,27 @@ def money_finds(raw, facts):
     for fig in sorted(set(re.findall(r"\$[\d,]+(?:\.\d+)?", said(main)))):
         if fig not in known:
             out.append(("a dollar figure that isn't the price and isn't on Compare", fig))
-    for m in re.finditer(r'data-usual="([\d.]+)"', main):          # (direction B's bill adds these up)
-        if "$" + m.group(1) not in known:
-            out.append(("a figure in the bill that isn't on Compare", m.group(1)))
     return out
 
 
 def main(argv=None):
-    drafts = [a for a in (argv if argv is not None else sys.argv[1:]) if not a.startswith("-")] or DRAFTS
     check = load_check()
     check.browser_finds = gpu_off_browser(check)
     facts = json.load(open(os.path.join(ROOT, "site-facts.json"), encoding="utf-8"))
-    bad = 0
-    for draft in drafts:
-        raw = open(os.path.join(ROOT, draft), encoding="utf-8").read()
-        found = [(draft, w, where) for w, where in fact_finds(raw, facts) + money_finds(raw, facts)]
-        with tempfile.TemporaryDirectory(prefix="ps-remake-") as tmp:
-            dest = os.path.join(tmp, "site")
-            as_home(draft, dest)
-            for name, what, where in check.check(dest):
-                found.append((draft if name == "index.html" else name, what, where))
-            notes = [n for n in getattr(check.check, "notes", []) if n[0] == "index.html"]
-        print(f"{draft}: {len(found)} to fix, {len(notes)} to read")
-        for name, what, where in found:
-            print(f"  FIX  {name}: {what}  {where}")
-        for name, what, where in notes:
-            print(f"  read {what}  {where}")
-        bad += len(found)
-    return 1 if bad else 0
+    found = []
+    for name in check.pages(ROOT):
+        if name in check.LEGAL:
+            continue
+        raw = open(os.path.join(ROOT, name), encoding="utf-8").read()
+        found += [(name, w, where) for w, where in fact_finds(raw, facts) + money_finds(raw, facts)]
+    found += check.check(ROOT)
+    notes = getattr(check.check, "notes", [])
+    print(f"{len(found)} to fix, {len(notes)} to read")
+    for name, what, where in found:
+        print(f"  FIX  {name}: {what}  {where}")
+    for name, what, where in notes:
+        print(f"  read {name}: {what}  {where[:90]}")
+    return 1 if found else 0
 
 
 if __name__ == "__main__":

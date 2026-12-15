@@ -39,13 +39,8 @@ CUTS = {
     "w-insights": ("insights", 0, 0, 1440, 900),
     "w-brand": ("brand", 0, 0, 1440, 900),
     # Home
-    "home-games": ("home", 256, 20, 1424, 182),
-    "home-game1": ("home", 256, 20, 644, 182),
-    "home-last": ("home", 256, 250, 1424, 436),
-    "home-clips": ("home", 256, 436, 1424, 900),
     "home-slice": ("home", 256, 20, 736, 620),
     # Live
-    "live-checks": ("live", 264, 82, 1408, 410),
     "live-slice": ("live", 264, 82, 744, 682),
     "live-run": ("live", 272, 92, 960, 356),
     "live-run-p": ("live", 272, 92, 752, 356),
@@ -54,23 +49,16 @@ CUTS = {
     "chat-slice": ("chat", 926, 58, 1408, 661),
     "chat-from": ("chat", 264, 58, 908, 306),
     "chat-from-p": ("chat", 264, 58, 744, 306),
+    "chat-top": ("chat", 926, 58, 1408, 402),
     # Games
-    "games-covers": ("games", 280, 205, 1392, 835),
     "games-two": ("games", 280, 205, 837, 835),
     "games-one": ("games", 289, 214, 551, 826),
     # Streams (see the note above)
-    "streams-top": ("streams", 264, 62, 1408, 348),
     "streams-slice": ("streams", 264, 62, 744, 662),
-    "streams-row": ("streams", 264, 226, 1408, 348),
-    "streams-row-p": ("streams", 264, 226, 744, 348),
     # Library (see the note above)
     "library-clips": ("library", 256, 150, 1424, 705),
     "library-two": ("library", 256, 150, 720, 705),
-    "library-row": ("library", 256, 150, 1424, 655),
-    "library-wall": ("library", 256, 192, 814, 592),
-    "library-one": ("library", 496, 199, 712, 701),
     # Editor
-    "editor-stage": ("editor", 648, 48, 1440, 900),
     "editor-preview": ("editor", 836, 48, 1256, 573),
     "editor-wide": ("editor", 232, 0, 1440, 900),
     # Publish
@@ -80,16 +68,10 @@ CUTS = {
     # Insights
     "insights-main": ("insights", 264, 372, 1408, 752),
     "insights-slice": ("insights", 264, 340, 744, 900),
-    "insights-tiles": ("insights", 264, 372, 836, 468),
-    "insights-views": ("insights", 264, 372, 542, 468),
     "insights-p": ("insights", 264, 372, 744, 752),
     # Brand
     "brand-made": ("brand", 290, 302, 1382, 890),
     "brand-two": ("brand", 290, 302, 836, 890),
-    "brand-row": ("brand", 290, 302, 1382, 628),
-    "brand-glance": ("brand", 290, 108, 1382, 286),
-    "brand-pack": ("brand", 575, 367, 1097, 621),
-    "brandch-banners": ("brand-channel", 290, 108, 1382, 800),
 }
 
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Pictures and measures of Home and its three remakes (PeakSense docs/site/README.md, the Dec 14
-remake, steps 3 and 5): measured, not judged by eye.
+Pictures and measures of every page (PeakSense docs/site/README.md, the Dec 14 remake, steps 3
+and 5): measured, not judged by eye.
 
     python3 tools/remake_measure.py OUTDIR [page.html ...]
 
@@ -37,7 +37,7 @@ CHROME = r"C:/Program Files/Google/Chrome/Application/chrome.exe"
 ARGS = ["--disable-gpu", "--disable-gpu-compositing", "--disable-gpu-rasterization", "--disable-accelerated-video-decode",
         "--disable-accelerated-video-encode", "--disable-features=Vulkan,UseSkiaRenderer,CanvasOopRasterization",
         "--hide-scrollbars", "--mute-audio"]
-PAGES = ["index.html", "home-a.html", "home-b.html", "home-c.html"]
+PAGES = ["index.html", "features.html", "pro.html", "compare.html", "faq.html", "privacy.html", "terms.html", "data-deletion.html"]
 
 MEASURE = r"""() => {
   const W = innerWidth, VH = innerHeight, H = document.documentElement.scrollHeight;
