@@ -42,7 +42,7 @@
 <body>
   <p><a href="./">← Back to PeakSense</a></p>
   <h1>PEAKSENSE — Privacy Policy</h1>
-  <div class="updated">Last updated: December 12, 2026 (the beta: what it sends, where, for how long, and how to delete it)</div>
+  <div class="updated">Last updated: December 14, 2026 (signing in through Steam)</div>
 
   <p>This policy covers the PeakSense desktop app for Windows ("PeakSense", "the app") and the website peaksense.net. PeakSense is made by an independent developer ("we", "us"). Questions or complaints about privacy: <a href="mailto:support@peaksense.net">support@peaksense.net</a>.</p>
 
@@ -78,7 +78,7 @@
   <ul>
     <li><strong>Your videos:</strong> OBS recordings made while PeakSense watches your stream; video files you import or drop in, or that land in folders you choose to watch (for example your YouTube Studio or Twitch downloads, ShadowPlay or ReLive recordings); VODs and clips from your own connected Twitch channel; Kick VODs you paste; and the clips, montages, recaps, thumbnails and captions made from them.</li>
     <li><strong>Analysis results:</strong> speech transcripts made by a speech-recognition model that runs on your PC, loudness and motion measurements, gameplay events detected from the picture and game sounds, optional speaker labels, and moments found during a live stream.</li>
-    <li><strong>Account information from platforms you connect:</strong> for YouTube, your channel's ID, name, handle, description and profile picture; for Twitch, your name and channel ID; for TikTok, your creator nickname, avatar and posting options; for Instagram, your username and account type; for Facebook, your name and the names of the Pages you manage.</li>
+    <li><strong>Account information from platforms you connect:</strong> for YouTube, your channel's ID, name, handle, description and profile picture; for Twitch, your name and channel ID; for TikTok, your creator nickname, avatar and posting options; for Instagram, your username and account type; for Facebook, your name and the names of the Pages you manage; for Steam, your Steam ID (the public number of your Steam account) and the names of the games it owns.</li>
     <li><strong>Sign-in tokens</strong> issued by the platforms you connect (Google/YouTube, Twitch, TikTok, Instagram, Facebook, including Facebook Page tokens) and, if you add them, a Hugging Face token and a Discord or Slack webhook address.</li>
     <li><strong>Data about your own channel:</strong> your uploads and live broadcasts (titles, descriptions, tags, durations, thumbnails, dates), your playlists, your channel's subscriber, view and video counts, and the view, like and comment counts of videos you posted through PeakSense.</li>
     <li><strong>YouTube watch-time data (while YouTube is connected):</strong> for your own channel and videos: views, watch time, average view duration and percentage watched, how much of each part of a video is watched or rewatched, subscribers gained and lost, and the share of your views by age group, gender and country. These are totals and percentages for your whole audience; PeakSense never receives information about individual viewers.</li>
@@ -89,7 +89,7 @@
     <li><strong>What you enter:</strong> titles, descriptions, captions, hashtags, comment replies, schedules, recipes, game profiles and settings, plus your PeakSense Pro licence key.</li>
     <li><strong>Logs:</strong> a local log file of what the app did, used for troubleshooting. Sign-in tokens and secrets are removed from logs and from the diagnostics file you can export.</li>
   </ul>
-  <p>PeakSense does <strong>not</strong> collect advertising identifiers, does not read the cookies or data of your web browsers, and never asks for your YouTube, Google, TikTok, Twitch, Instagram or Facebook password: you sign in on each platform's own page. It sends no crash reports or usage counts unless you turn them on (both are off until you do; see <a href="#share">section 4</a>).</p>
+  <p>PeakSense does <strong>not</strong> collect advertising identifiers, does not read the cookies or data of your web browsers, and never asks for your YouTube, Google, TikTok, Twitch, Instagram, Facebook or Steam password: you sign in on each platform's own page. It sends no crash reports or usage counts unless you turn them on (both are off until you do; see <a href="#share">section 4</a>).</p>
 
   <h2 id="use">2. How it's used</h2>
   <p>Only to provide PeakSense's features to you:</p>
@@ -135,7 +135,7 @@
   <p>Your part: protect your Windows account with a password or Windows Hello, keep Windows up to date, and disconnect platforms you no longer use (Settings → Connections). Disconnecting YouTube revokes PeakSense's access at Google and deletes what PeakSense got from YouTube at once (<a href="#youtube">section 7</a>).</p>
 
   <h2 id="share">4. Services the app talks to</h2>
-  <p>We don't sell, rent or share your data. PeakSense sends data from your PC to these services only when you use the related feature. Everything goes directly to the service, except TikTok, Twitch, Instagram and Facebook sign-in requests and the PeakSense relay items below. Each service handles what it receives under its own privacy policy.</p>
+  <p>We don't sell, rent or share your data. PeakSense sends data from your PC to these services only when you use the related feature. Everything goes directly to the service, except TikTok, Twitch, Instagram, Facebook and Steam sign-in requests and the PeakSense relay items below. Each service handles what it receives under its own privacy policy.</p>
   <div class="table-wrap">
   <table>
     <tr><th>Service</th><th>When</th><th>What is sent</th></tr>
@@ -153,6 +153,7 @@
     <tr><td>Facebook (Meta)</td><td>You connect Facebook and post to a Page</td><td>Your sign-in, a request for your name and the Pages you manage, the clip and its description. Also a processing-status check. Disconnecting sends a request that removes PeakSense's access.</td></tr>
     <tr><td>Kick</td><td>You paste a Kick VOD link</td><td>A download request for that video.</td></tr>
     <tr id="kick-chat"><td>PeakSense relay: Kick chat</td><td>You type your Kick channel's name on the Chat tab to show its chat</td><td>Your Kick channel's name and a random key made on your PC. PeakSense's Kick app subscribes to that channel's public chat and events (messages, subs, gifts, Kicks, bans) with its own token: you don't sign in to Kick. Kick sends them to the relay, which keeps them at most an hour for your PC to collect, then deletes them. "Change channel" stops it; a channel nobody has asked for in two weeks is unsubscribed and forgotten.</td></tr>
+    <tr id="steam"><td>Steam (optional) and the PeakSense relay</td><td>You choose Sign in through Steam</td><td>You sign in on Steam's own page, and Steam tells the relay your Steam ID, never your password. The relay checks that sign-in with Steam, then uses your Steam ID and PeakSense's own Steam Web API key to ask Steam which games your account owns: each game's name and number. It asks when you sign in, once a day after that, and when you press Refresh. The relay keeps the answer for up to a day, so Steam isn't asked again, and sends it to the app. The app keeps your Steam ID and that list encrypted on your PC, to show the games you haven't installed. Steam answers only while your game details are public in Steam's privacy settings. Disconnect in Settings → Connections → Steam deletes both from your PC, and the relay's copy is gone within a day.</td></tr>
     <tr><td>OBS Studio</td><td>You connect OBS</td><td>Commands to your own OBS (start or stop recording, add chapter markers, save the Replay Buffer, and settings changes you click "Fix" or "Turn on" for). This stays on your PC or home network.</td></tr>
     <tr><td>Discord or Slack</td><td>You add a webhook address</td><td>The notifications you turn on: stream and clip titles, links to your posts, status and error messages, and, for the weekly check (Mondays, can be turned off), your week's post count and, while YouTube is connected, your channel's views and subscriber change for the week.</td></tr>
     <tr><td>The PeakSense Discord bot (runs on PeakSense's server)</td><td>You add the PeakSense bot to your Discord server</td><td>Your server's id and name, the channels, roles and message text you pick, your Twitch channel (so it can announce when you go live while your PC is off), when you're live and the stream's title and game, the titles and links of videos you post publicly, and alert text for your private channel. PeakSense's server keeps the settings, the go-live message it's updating and your last 10 announced posts; removing the bot in the app deletes them. Discord members' presses of its buttons and commands (their user id, roles and the command) are handled and not stored, apart from a short queue of Approve presses and moment marks for your app.</td></tr>
@@ -235,7 +236,7 @@
 
   <h2 id="choices">11. Your choices and rights</h2>
   <ul>
-    <li><strong>Disconnect a platform</strong> in PeakSense (Settings → Connections). This revokes and deletes its token, and for YouTube and TikTok deletes what PeakSense got from them.</li>
+    <li><strong>Disconnect a platform</strong> in PeakSense (Settings → Connections). This revokes and deletes its token, and for YouTube, TikTok and Steam deletes what PeakSense got from them.</li>
     <li><strong>Remove Title &amp; playlist edits</strong> with Remove on the YouTube card, and keep the rest. Watch time stops when you disconnect YouTube.</li>
     <li><strong>Revoke access</strong> at the platform:
       <ul>
