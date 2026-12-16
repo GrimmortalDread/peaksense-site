@@ -32,7 +32,7 @@ law's, and the platforms' reviews read them as they are):
 And, as the site grows (PeakSense GAMEPLAN 12.38, WB10):
 - the one line (tools/facts.py LINE, the owner's, Dec 14) on every page: its
   description and its footer, Home's title, site.webmanifest and og.png's words
-  (brand/og.svg);
+  (brand/og.html, said short);
 - a part the facts file marks Pro (one only Pro has, or what Pro adds to a free
   one) is named only in a Pro section: the Free and Pro page, or a section marked
   data-pro (Home's What's free, Features' With Pro);
