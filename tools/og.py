@@ -1,55 +1,55 @@
 #!/usr/bin/env python3
 """
 og.png, the picture a link to peaksense.net shows on Discord, X and the rest, from
-brand/og.svg (PeakSense's assets/brand/social-open-graph.svg, its line under the
-logo changed to the site's one line, GAMEPLAN 12.38 WB1).
+brand/og.html (the owner's pick, Dec 15: the app's own chat, clip and posts, so it reads
+as a streamer's toolkit). Its headline is the site's one line (tools/facts.py LINE) said
+short: "Everything around your stream. Free."
 
-    python3 tools/og.py           # write brand/og.svg's line from LINE, then og.png
-    python3 tools/og.py --check   # exit 1 if brand/og.svg's line isn't LINE
+    python3 tools/og.py           # draw og.png
+    python3 tools/og.py --check   # exit 1 if brand/og.html's headline isn't the line's
 
-It draws the SVG in Chromium through Playwright (on Windows, for its Segoe UI), sizes
-the dark band behind the line to the line's own width, and saves 1200 x 630.
+It draws the page in Chromium through Playwright and saves 1200 x 630. When the picture
+changes, give its address in the pages a new ?v= so Discord and X fetch it again.
 """
 import os
+import pathlib
 import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from facts import LINE, ROOT  # noqa: E402
 
-SVG = os.path.join(ROOT, "brand", "og.svg")
+PAGE = os.path.join(ROOT, "brand", "og.html")
 PNG = os.path.join(ROOT, "og.png")
-TEXT = re.compile(r'(<text id="line"[^>]*>)([^<]*)(</text>)')
 
 
-def line_of(svg):
-    m = TEXT.search(svg)
-    return m.group(2) if m else None
+def headline_of(page):
+    m = re.search(r"<h1>(.*?)</h1>", page, re.S)
+    return " ".join(re.sub(r"<[^>]*>", " ", m.group(1)).split()) if m else None
+
+
+def headline():
+    """The line, short: what comes after "the free app for", then Free."""
+    said = LINE.lower().split("free app for ", 1)[-1]
+    return said[0].upper() + said[1:] + ". Free."
 
 
 def main(argv):
-    svg = open(SVG, encoding="utf-8").read()
+    said = headline_of(open(PAGE, encoding="utf-8").read())
+    if said != headline():
+        print(f"brand/og.html says {said!r}, not {headline()!r}: change its h1, then run python3 tools/og.py")
+        return 1
     if "--check" in argv:
-        if line_of(svg) != LINE.upper():
-            print(f"brand/og.svg says {line_of(svg)!r}, not the line: run python3 tools/og.py")
-            return 1
         return 0
-    svg = TEXT.sub(lambda m: m.group(1) + LINE.upper() + m.group(3), svg)
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        b = p.chromium.launch()
+        b = p.chromium.launch(args=["--allow-file-access-from-files"])
         pg = b.new_page(viewport={"width": 1200, "height": 630})
-        pg.set_content('<html><body style="margin:0;background:#0f0d13">' + svg + "</body></html>")
-        box = pg.evaluate("(() => { const t = document.getElementById('line').getBBox(); return [t.x, t.width]; })()")
-        pad = 17.4
-        svg = re.sub(r'<rect id="band" x="[\d.]+" y="([\d.]+)" width="[\d.]+"',
-                     lambda m: f'<rect id="band" x="{box[0] - pad:.1f}" y="{m.group(1)}" width="{box[1] + 2 * pad:.1f}"', svg)
-        pg.set_content('<html><body style="margin:0;background:#0f0d13">' + svg + "</body></html>")
+        pg.goto(pathlib.Path(PAGE).as_uri(), wait_until="networkidle")
+        pg.evaluate("document.fonts.ready")
         pg.screenshot(path=PNG, clip={"x": 0, "y": 0, "width": 1200, "height": 630})
         b.close()
-    with open(SVG, "w", encoding="utf-8", newline="\n") as f:
-        f.write(svg)
-    print(f"og.png: {LINE.upper()} ({box[1]:.0f} px wide)")
+    print(f"og.png: {said}")
     return 0
 
 
