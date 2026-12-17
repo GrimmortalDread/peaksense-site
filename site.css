@@ -292,6 +292,10 @@ td .sub, th .sub { display: block; margin-top: 3px; font-size: 14px; font-weight
 .faq details[open] summary::after { transform: rotate(-135deg); margin-top: -2px; }
 .faq details p { padding: 0 0 24px; color: var(--muted); font-size: 17px; line-height: 1.6; max-width: 46em; }
 
+/* Free and Pro's thank-you, after Stripe (site.js shows it): a short page, so it fills the screen down to the footer */
+#bought:not([hidden]) { display: grid; align-content: center; min-height: calc(100vh - 402px); }
+#bought p { text-wrap: balance; }
+
 /* the download and beta pages (tools/download.py writes them once the switch is on) */
 .dl-text { display: grid; gap: 14px; max-width: 46em; color: var(--muted); font-size: 17px; }
 .dl-text b { color: var(--text); }
