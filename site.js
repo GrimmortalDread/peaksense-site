@@ -2,7 +2,8 @@
 // after another (they read that way with scripts off); with scripts on they share one window and the
 // tabs lie over the picture's own menu, so clicking a page in the picture shows that page. Until
 // someone touches it, it walks through the pages by itself (not for anyone who asks for less motion,
-// and not with ?still in the address, which the measuring script uses).
+// and not with ?still in the address, which the measuring script uses). And the Free and Pro page's
+// thank-you, for someone Stripe has sent back from paying.
 (function () {
   document.documentElement.classList.add('js');
   var nav = document.querySelector('.nav'), btn = nav && nav.querySelector('.nav-toggle');
@@ -10,6 +11,15 @@
     var open = nav.classList.toggle('open');
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
+})();
+
+// Stripe sends a buyer to pro.html?bought=1: the thank-you takes the place of the page's other sections.
+(function () {
+  var bought = document.getElementById('bought');
+  if (!bought || !/[?&]bought=1(&|$)/.test(location.search)) return;
+  [].slice.call(bought.parentNode.children).forEach(function (s) { if (s !== bought) s.remove(); });
+  bought.hidden = false;
+  document.title = 'Your payment went through | PeakSense';
 })();
 
 (function () {
